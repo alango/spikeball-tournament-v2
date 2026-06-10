@@ -5,6 +5,7 @@ import { usePoll } from "../_lib/usePoll";
 import {
   getCurrentRound,
   getPlayers,
+  adminVerify,
   adminAddPlayers,
   adminMatch,
   adminLock,
@@ -18,12 +19,24 @@ import { Notice, StatusBadge, teamName } from "../_components/ui";
 
 export default function AdminPage() {
   const [pin, setPin] = useState("");
-  useEffect(() => setPin(localStorage.getItem("adminPin") ?? ""), []);
-  const savePin = (v: string) => {
-    setPin(v);
-    localStorage.setItem("adminPin", v);
-  };
+  const [authed, setAuthed] = useState(false);
+  const [checking, setChecking] = useState(true);
 
+  // Try the stored PIN on load; reveal the controls only if it verifies.
+  useEffect(() => {
+    const stored = localStorage.getItem("adminPin") ?? "";
+    setPin(stored);
+    if (!stored) {
+      setChecking(false);
+      return;
+    }
+    adminVerify(stored)
+      .then(() => setAuthed(true))
+      .catch(() => localStorage.removeItem("adminPin"))
+      .finally(() => setChecking(false));
+  }, []);
+
+  // Hooks must run unconditionally; these poll public reads regardless of auth.
   const roundPoll = usePoll(getCurrentRound);
   const playersPoll = usePoll(getPlayers, 8000);
   const round = roundPoll.data?.round ?? null;
@@ -39,10 +52,6 @@ export default function AdminPage() {
   async function run(fn: () => Promise<unknown>, okMsg: string) {
     setMsg(null);
     setErr(null);
-    if (!pin) {
-      setErr("Enter the admin PIN first.");
-      return;
-    }
     try {
       await fn();
       setMsg(okMsg);
@@ -91,10 +100,6 @@ export default function AdminPage() {
   async function computeFinal() {
     setMsg(null);
     setErr(null);
-    if (!pin) {
-      setErr("Enter the admin PIN first.");
-      return;
-    }
     try {
       const r = await adminFinal(pin);
       setFinalNames(r.finalFour.map((p) => p.name));
@@ -111,9 +116,39 @@ export default function AdminPage() {
     setFinalNames(null);
   }
 
+  function signOut() {
+    localStorage.removeItem("adminPin");
+    setPin("");
+    setAuthed(false);
+  }
+
+  if (checking) {
+    return <p className="text-sm text-slate-500">Checking…</p>;
+  }
+
+  if (!authed) {
+    return (
+      <LoginGate
+        onUnlock={(p) => {
+          localStorage.setItem("adminPin", p);
+          setPin(p);
+          setAuthed(true);
+        }}
+      />
+    );
+  }
+
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold">Admin</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-xl font-bold">Admin</h1>
+        <button
+          onClick={signOut}
+          className="text-sm text-slate-500 underline-offset-2 hover:underline"
+        >
+          Sign out
+        </button>
+      </div>
 
       {msg && (
         <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
@@ -121,20 +156,6 @@ export default function AdminPage() {
         </p>
       )}
       {err && <Notice>{err}</Notice>}
-
-      {/* PIN */}
-      <Section title="Admin PIN">
-        <input
-          type="password"
-          value={pin}
-          onChange={(e) => savePin(e.target.value)}
-          placeholder="PIN"
-          className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
-        />
-        <p className="mt-1 text-xs text-slate-400">
-          Stored on this device only; sent with every admin action.
-        </p>
-      </Section>
 
       {/* Roster */}
       <Section title={`Players (${players.length})`}>
@@ -224,6 +245,59 @@ export default function AdminPage() {
           Deletes all players, rounds, and games. Use to start a fresh tournament.
         </p>
       </Section>
+    </div>
+  );
+}
+
+function LoginGate({ onUnlock }: { onUnlock: (pin: string) => void }) {
+  const [entry, setEntry] = useState("");
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function submit() {
+    if (!entry) {
+      setErr("Enter the PIN.");
+      return;
+    }
+    setBusy(true);
+    setErr(null);
+    try {
+      await adminVerify(entry);
+      onUnlock(entry);
+    } catch {
+      setErr("Incorrect PIN.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-xs">
+      <h1 className="mb-4 text-xl font-bold">Admin</h1>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit();
+        }}
+        className="rounded-lg border border-slate-200 bg-white p-4"
+      >
+        <label className="mb-1 block text-sm font-medium text-slate-700">PIN</label>
+        <input
+          type="password"
+          autoFocus
+          value={entry}
+          onChange={(e) => setEntry(e.target.value)}
+          className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+        />
+        {err && <p className="mt-2 text-xs text-rose-600">{err}</p>}
+        <button
+          type="submit"
+          disabled={busy}
+          className="mt-3 w-full rounded bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+        >
+          {busy ? "Checking…" : "Unlock"}
+        </button>
+      </form>
     </div>
   );
 }

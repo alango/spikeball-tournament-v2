@@ -76,6 +76,8 @@ export const reportScore = (gameId: number, scoreA: number, scoreB: number) =>
   postJson<{ game: GameView }>("/api/score", { gameId, scoreA, scoreB });
 
 // ---- Admin (PIN-gated) ----
+export const adminVerify = (pin: string) =>
+  postJson<{ ok: true }>("/api/admin/verify", {}, pin);
 export const adminAddPlayers = (pin: string, names: string[]) =>
   postJson<{ players: Player[] }>("/api/admin/players", { names }, pin);
 export const adminMatch = (pin: string, unavailable: number[]) =>
