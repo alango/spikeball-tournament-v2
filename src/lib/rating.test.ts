@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { fitRatings } from "./rating.js";
-import type { Game, PlayerId } from "./types.js";
+import { fitRatings } from "./rating";
+import type { Game, PlayerId } from "./types";
 
 // Deterministic PRNG so synthetic data is reproducible across runs.
 function mulberry32(seed: number): () => number {

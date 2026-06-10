@@ -18,8 +18,10 @@ design decisions and the reasoning behind them — don't relitigate them.
   `npx vitest run src/lib/rating.test.ts`
 - Typecheck: `npm run typecheck` (`tsc --noEmit`)
 - Lint: `npm run lint` (ESLint flat config)
-- Dev: `npm run dev` — not wired yet; added with the Next.js/Tailwind scaffold in
-  the DB/UI phase. Only the pure `src/lib` modules + tests exist so far.
+- Dev: `npm run dev` (Next.js) · build: `npm run build`
+- DB: set `DATABASE_URL` (Neon) and `ADMIN_PIN` in `.env` (see `.env.example`); apply
+  `schema.sql` once to create the tables. Admin endpoints expect the PIN in the
+  `x-admin-pin` header. UI (the three views + Tailwind) is still pending — Phase 3.
 
 ## Two load-bearing rules (see SPEC for why)
 - **Ratings are derived, never stored.** Compute the ridge fit on every board read

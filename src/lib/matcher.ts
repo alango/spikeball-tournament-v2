@@ -10,14 +10,14 @@
 // random-swap hill-climb (a swap of two slot positions covers both cross-game
 // moves and intra-foursome re-pairings), restart from a few seeds, keep the best.
 
-import { pairKey } from "./types.js";
+import { pairKey } from "./types";
 import type {
   MatcherState,
   PlayerId,
   Ratings,
   Round,
   RoundGame,
-} from "./types.js";
+} from "./types";
 
 export interface MatcherWeights {
   partner: number;

@@ -16,8 +16,8 @@
 // Ratings are DERIVED, never stored — recompute on every board read (SPEC §4).
 // The module is status-agnostic: callers pass whichever games should count.
 
-import { solveSPD } from "./linalg.js";
-import type { Game, PlayerId, Ratings } from "./types.js";
+import { solveSPD } from "./linalg";
+import type { Game, PlayerId, Ratings } from "./types";
 
 export interface RatingOptions {
   /** Ridge penalty: N phantom average games pulling each player toward the mean. */

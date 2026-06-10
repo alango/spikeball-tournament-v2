@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { makeRound, applyRound, emptyState } from "./matcher.js";
-import { pairKey } from "./types.js";
-import type { PlayerId, Round, MatcherState } from "./types.js";
+import { makeRound, applyRound, emptyState } from "./matcher";
+import { pairKey } from "./types";
+import type { PlayerId, Round, MatcherState } from "./types";
 
 function roster(n: number): PlayerId[] {
   return Array.from({ length: n }, (_, i) => i + 1);
