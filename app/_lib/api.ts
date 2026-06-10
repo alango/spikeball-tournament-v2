@@ -1,0 +1,90 @@
+// Typed client for the API routes. Shapes mirror the route handlers' JSON.
+
+export interface Standing {
+  id: number;
+  name: string;
+  rating: number;
+  wins: number;
+  losses: number;
+}
+
+export interface BoardResp {
+  standings: Standing[];
+  currentRound: number;
+  phase: "rounds" | "final";
+  finalFour: number[];
+}
+
+export interface PlayerRef {
+  id: number;
+  name: string;
+}
+
+export type GameStatus = "scheduled" | "reported" | "confirmed";
+
+export interface GameView {
+  id: number;
+  net: number;
+  teamA: PlayerRef[];
+  teamB: PlayerRef[];
+  scoreA: number | null;
+  scoreB: number | null;
+  status: GameStatus;
+}
+
+export interface RoundView {
+  roundNo: number;
+  status: "active" | "locked";
+  sitOut: PlayerRef[];
+  games: GameView[];
+}
+
+export interface Player {
+  id: number;
+  name: string;
+}
+
+async function getJson<T>(url: string): Promise<T> {
+  const res = await fetch(url, { cache: "no-store" });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+  return json as T;
+}
+
+async function postJson<T>(url: string, body: unknown, pin?: string): Promise<T> {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...(pin ? { "x-admin-pin": pin } : {}),
+    },
+    body: JSON.stringify(body ?? {}),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+  return json as T;
+}
+
+// ---- Public reads ----
+export const getBoard = () => getJson<BoardResp>("/api/board");
+export const getCurrentRound = () => getJson<{ round: RoundView | null }>("/api/round/current");
+export const getRound = (n: number) => getJson<{ round: RoundView }>(`/api/round/${n}`);
+export const getPlayers = () => getJson<{ players: Player[] }>("/api/admin/players");
+
+// ---- Open score reporting ----
+export const reportScore = (gameId: number, scoreA: number, scoreB: number) =>
+  postJson<{ game: GameView }>("/api/score", { gameId, scoreA, scoreB });
+
+// ---- Admin (PIN-gated) ----
+export const adminAddPlayers = (pin: string, names: string[]) =>
+  postJson<{ players: Player[] }>("/api/admin/players", { names }, pin);
+export const adminMatch = (pin: string, unavailable: number[]) =>
+  postJson<{ round: RoundView }>("/api/admin/match", { unavailable }, pin);
+export const adminLock = (pin: string) =>
+  postJson<{ ok: true; round: number }>("/api/admin/lock", {}, pin);
+export const adminScore = (pin: string, gameId: number, scoreA: number, scoreB: number) =>
+  postJson<{ game: GameView }>("/api/admin/score", { gameId, scoreA, scoreB }, pin);
+export const adminFinal = (pin: string) =>
+  postJson<{ finalFour: PlayerRef[] }>("/api/admin/final", {}, pin);
+export const adminReset = (pin: string) =>
+  postJson<{ ok: true }>("/api/admin/reset", {}, pin);

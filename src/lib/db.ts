@@ -221,3 +221,11 @@ export async function overrideScore(
   `) as RawGame[];
   return rows.length ? toGameRow(rows[0]) : null;
 }
+
+// ---- Reset -----------------------------------------------------------------
+
+/** Wipe all tournament data and reset meta to a fresh tournament. Destructive. */
+export async function resetAll(): Promise<void> {
+  await sql()`truncate table games, rounds, players restart identity cascade`;
+  await sql()`update meta set current_round = 0, phase = 'rounds', final_four = '{}' where id = 1`;
+}

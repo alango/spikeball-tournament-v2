@@ -1,0 +1,318 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePoll } from "../_lib/usePoll";
+import {
+  getCurrentRound,
+  getPlayers,
+  adminAddPlayers,
+  adminMatch,
+  adminLock,
+  adminScore,
+  adminFinal,
+  adminReset,
+  type GameView,
+} from "../_lib/api";
+import { validateScore } from "@/lib/scoring";
+import { Notice, StatusBadge, teamName } from "../_components/ui";
+
+export default function AdminPage() {
+  const [pin, setPin] = useState("");
+  useEffect(() => setPin(localStorage.getItem("adminPin") ?? ""), []);
+  const savePin = (v: string) => {
+    setPin(v);
+    localStorage.setItem("adminPin", v);
+  };
+
+  const roundPoll = usePoll(getCurrentRound);
+  const playersPoll = usePoll(getPlayers, 8000);
+  const round = roundPoll.data?.round ?? null;
+  const players = playersPoll.data?.players ?? [];
+
+  const [msg, setMsg] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const refresh = () => {
+    roundPoll.refresh();
+    playersPoll.refresh();
+  };
+
+  async function run(fn: () => Promise<unknown>, okMsg: string) {
+    setMsg(null);
+    setErr(null);
+    if (!pin) {
+      setErr("Enter the admin PIN first.");
+      return;
+    }
+    try {
+      await fn();
+      setMsg(okMsg);
+      refresh();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Action failed");
+    }
+  }
+
+  // ---- roster ----
+  const [namesText, setNamesText] = useState("");
+  async function addPlayers() {
+    const names = namesText
+      .split(/[\n,]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (names.length === 0) {
+      setErr("Enter at least one name.");
+      return;
+    }
+    await run(() => adminAddPlayers(pin, names), `Added ${names.length} player(s).`);
+    setNamesText("");
+  }
+
+  // ---- round generation ----
+  const [unavailable, setUnavailable] = useState<Set<number>>(new Set());
+  const toggle = (id: number) =>
+    setUnavailable((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  const canGenerate = round === null || round.status === "locked";
+  const canLock = round !== null && round.status === "active";
+  const availableCount = players.length - unavailable.size;
+
+  async function generate() {
+    await run(() => adminMatch(pin, [...unavailable]), "Round generated.");
+    setUnavailable(new Set());
+  }
+
+  // ---- final ----
+  const [finalNames, setFinalNames] = useState<string[] | null>(null);
+  async function computeFinal() {
+    setMsg(null);
+    setErr(null);
+    if (!pin) {
+      setErr("Enter the admin PIN first.");
+      return;
+    }
+    try {
+      const r = await adminFinal(pin);
+      setFinalNames(r.finalFour.map((p) => p.name));
+      setMsg("Final four computed.");
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Action failed");
+    }
+  }
+
+  // ---- reset ----
+  async function reset() {
+    if (!confirm("Wipe ALL players, rounds, and games? This cannot be undone.")) return;
+    await run(() => adminReset(pin), "Database reset.");
+    setFinalNames(null);
+  }
+
+  return (
+    <div className="space-y-4">
+      <h1 className="text-xl font-bold">Admin</h1>
+
+      {msg && (
+        <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+          {msg}
+        </p>
+      )}
+      {err && <Notice>{err}</Notice>}
+
+      {/* PIN */}
+      <Section title="Admin PIN">
+        <input
+          type="password"
+          value={pin}
+          onChange={(e) => savePin(e.target.value)}
+          placeholder="PIN"
+          className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+        />
+        <p className="mt-1 text-xs text-slate-400">
+          Stored on this device only; sent with every admin action.
+        </p>
+      </Section>
+
+      {/* Roster */}
+      <Section title={`Players (${players.length})`}>
+        {players.length > 0 && (
+          <p className="mb-2 text-sm text-slate-600">
+            {players.map((p) => p.name).join(", ")}
+          </p>
+        )}
+        <textarea
+          value={namesText}
+          onChange={(e) => setNamesText(e.target.value)}
+          placeholder="New names, one per line or comma-separated"
+          rows={3}
+          className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+        />
+        <Button onClick={addPlayers}>Add players</Button>
+      </Section>
+
+      {/* Round control */}
+      <Section title="Round">
+        {round && (
+          <p className="mb-2 text-sm text-slate-600">
+            Round {round.roundNo} — {round.status}
+          </p>
+        )}
+
+        {canGenerate && (
+          <>
+            {players.length > 0 && (
+              <div className="mb-2">
+                <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400">
+                  Unavailable this round (forced sit-out)
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {players.map((p) => (
+                    <button
+                      key={p.id}
+                      onClick={() => toggle(p.id)}
+                      className={`rounded-full px-2.5 py-1 text-xs ${
+                        unavailable.has(p.id)
+                          ? "bg-slate-700 text-white"
+                          : "border border-slate-300 bg-white text-slate-600"
+                      }`}
+                    >
+                      {p.name}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1 text-xs text-slate-400">{availableCount} playing</p>
+              </div>
+            )}
+            <Button onClick={generate}>Generate next round</Button>
+          </>
+        )}
+
+        {canLock && (
+          <>
+            <ul className="mb-3 space-y-2">
+              {round.games.map((g) => (
+                <AdminGameRow key={g.id} game={g} pin={pin} onSaved={refresh} />
+              ))}
+            </ul>
+            <Button onClick={() => run(() => adminLock(pin), "Round locked.")}>
+              Lock round
+            </Button>
+          </>
+        )}
+      </Section>
+
+      {/* Final */}
+      <Section title="Final four">
+        <Button onClick={computeFinal}>Compute from confirmed games</Button>
+        {finalNames && (
+          <p className="mt-2 text-sm text-emerald-800">{finalNames.join(", ")}</p>
+        )}
+      </Section>
+
+      {/* Danger zone */}
+      <Section title="Danger zone">
+        <button
+          onClick={reset}
+          className="rounded bg-rose-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-rose-700"
+        >
+          Reset database
+        </button>
+        <p className="mt-1 text-xs text-slate-400">
+          Deletes all players, rounds, and games. Use to start a fresh tournament.
+        </p>
+      </Section>
+    </div>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 className="mb-2 text-sm font-semibold text-slate-700">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Button({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      onClick={onClick}
+      className="mt-2 rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"
+    >
+      {children}
+    </button>
+  );
+}
+
+function AdminGameRow({
+  game,
+  pin,
+  onSaved,
+}: {
+  game: GameView;
+  pin: string;
+  onSaved: () => void;
+}) {
+  const [a, setA] = useState(game.scoreA?.toString() ?? "");
+  const [b, setB] = useState(game.scoreB?.toString() ?? "");
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function save() {
+    const na = Number(a);
+    const nb = Number(b);
+    const v = validateScore(na, nb);
+    if (!v.ok) {
+      setErr(v.error ?? "Invalid score");
+      return;
+    }
+    setBusy(true);
+    setErr(null);
+    try {
+      await adminScore(pin, game.id, na, nb);
+      onSaved();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Failed to save");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <li className="rounded border border-slate-200 p-2">
+      <div className="mb-1 flex items-center justify-between">
+        <span className="text-xs text-slate-400">Net {game.net + 1}</span>
+        <StatusBadge status={game.status} />
+      </div>
+      <div className="flex items-center gap-2">
+        <span className="flex-1 text-right text-sm">{teamName(game.teamA)}</span>
+        <input
+          inputMode="numeric"
+          value={a}
+          onChange={(e) => setA(e.target.value)}
+          className="w-12 rounded border border-slate-300 px-2 py-1 text-center tabular-nums"
+        />
+        <span className="text-slate-400">–</span>
+        <input
+          inputMode="numeric"
+          value={b}
+          onChange={(e) => setB(e.target.value)}
+          className="w-12 rounded border border-slate-300 px-2 py-1 text-center tabular-nums"
+        />
+        <span className="flex-1 text-sm">{teamName(game.teamB)}</span>
+        <button
+          onClick={save}
+          disabled={busy}
+          className="rounded bg-slate-700 px-2 py-1 text-xs font-medium text-white disabled:opacity-50"
+        >
+          {busy ? "…" : "Set"}
+        </button>
+      </div>
+      {err && <p className="mt-1 text-xs text-rose-600">{err}</p>}
+    </li>
+  );
+}
