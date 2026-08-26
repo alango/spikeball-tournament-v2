@@ -1,11 +1,30 @@
 // Typed client for the API routes. Shapes mirror the route handlers' JSON.
 
+/** What a player did in one round — one square in the standings' round grid. */
+export type FormOutcome = "win" | "loss" | "pending" | "sat" | "none";
+
+export interface FormCell {
+  roundNo: number;
+  outcome: FormOutcome;
+  /** Who they played with, and who against — null unless they played that round. */
+  teammate: string | null;
+  opponents: [string, string] | null;
+  /** Their team's points, then the other team's — null until the game is scored. */
+  pointsFor: number | null;
+  pointsAgainst: number | null;
+}
+
 export interface Standing {
   id: number;
   name: string;
   rating: number;
   wins: number;
   losses: number;
+  /** One cell per round played so far, oldest first — the left-to-right order. */
+  form: FormCell[];
+  pointsFor: number;
+  pointsAgainst: number;
+  pointsDiff: number;
 }
 
 export interface BoardResp {
