@@ -47,7 +47,7 @@ export default function PastPage() {
               onClick={() => setSelected(n)}
               className={`h-8 w-8 rounded text-sm font-medium ${
                 n === view
-                  ? "bg-emerald-600 text-white"
+                  ? "bg-teal-600 text-white"
                   : "border border-slate-300 bg-white text-slate-600 hover:bg-slate-50"
               }`}
             >
@@ -65,9 +65,9 @@ export default function PastPage() {
             const aWon = g.scoreA != null && g.scoreB != null && g.scoreA > g.scoreB;
             const bWon = g.scoreA != null && g.scoreB != null && g.scoreB > g.scoreA;
             return (
-              <li key={g.id} className="rounded-lg border border-slate-200 bg-white p-3">
+              <li key={g.id} className="rounded-lg border border-sky-100 bg-white p-3">
                 <div className="mb-1 flex items-center justify-between">
-                  <span className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                  <span className="text-xs font-medium uppercase tracking-wide text-teal-600/80">
                     Net {g.net + 1}
                   </span>
                   <StatusBadge status={g.status} />

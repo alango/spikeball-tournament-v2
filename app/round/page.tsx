@@ -78,9 +78,9 @@ function GameCard({ game, onSaved }: { game: GameView; onSaved: () => void }) {
   }
 
   return (
-    <li className="rounded-lg border border-slate-200 bg-white p-3">
+    <li className="rounded-lg border border-sky-100 bg-white p-3">
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-xs font-medium uppercase tracking-wide text-slate-400">
+        <span className="text-xs font-medium uppercase tracking-wide text-teal-600/80">
           Net {game.net + 1}
         </span>
         <StatusBadge status={game.status} />
@@ -115,7 +115,7 @@ function GameCard({ game, onSaved }: { game: GameView; onSaved: () => void }) {
           <button
             onClick={save}
             disabled={busy}
-            className="rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+            className="rounded bg-teal-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-700 disabled:opacity-50"
           >
             {busy ? "Saving…" : "Save score"}
           </button>

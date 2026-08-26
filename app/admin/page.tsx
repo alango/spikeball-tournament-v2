@@ -268,7 +268,7 @@ function LoginGate({ onUnlock }: { onUnlock: (pin: string) => void }) {
           e.preventDefault();
           submit();
         }}
-        className="rounded-lg border border-slate-200 bg-white p-4"
+        className="rounded-lg border border-sky-100 bg-white p-4"
       >
         <label className="mb-1 block text-sm font-medium text-slate-700">PIN</label>
         <input
@@ -282,7 +282,7 @@ function LoginGate({ onUnlock }: { onUnlock: (pin: string) => void }) {
         <button
           type="submit"
           disabled={busy}
-          className="mt-3 w-full rounded bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+          className="mt-3 w-full rounded bg-teal-600 px-3 py-2 text-sm font-medium text-white hover:bg-teal-700 disabled:opacity-50"
         >
           {busy ? "Checking…" : "Unlock"}
         </button>
@@ -293,7 +293,7 @@ function LoginGate({ onUnlock }: { onUnlock: (pin: string) => void }) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-4">
+    <section className="rounded-lg border border-sky-100 bg-white p-4">
       <h2 className="mb-2 text-sm font-semibold text-slate-700">{title}</h2>
       {children}
     </section>
@@ -313,7 +313,7 @@ function Button({
     <button
       onClick={onClick}
       disabled={disabled}
-      className="mt-2 rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-emerald-600"
+      className="mt-2 rounded bg-teal-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-teal-600"
     >
       {children}
     </button>
@@ -355,9 +355,9 @@ function AdminGameRow({
   }
 
   return (
-    <li className="rounded border border-slate-200 p-2">
+    <li className="rounded border border-sky-100 p-2">
       <div className="mb-1 flex items-center justify-between">
-        <span className="text-xs text-slate-400">Net {game.net + 1}</span>
+        <span className="text-xs text-teal-600/80">Net {game.net + 1}</span>
         <StatusBadge status={game.status} />
       </div>
       <div className="flex items-center gap-2">
@@ -384,7 +384,7 @@ function AdminGameRow({
         <button
           onClick={save}
           disabled={busy}
-          className="rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+          className="rounded bg-teal-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-700 disabled:opacity-50"
         >
           {busy ? "Saving…" : "Save score"}
         </button>

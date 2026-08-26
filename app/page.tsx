@@ -45,9 +45,9 @@ export default function StandingsPage() {
         // clipping — it was overflow-hidden, which would have cut off Diff. The
         // numeric columns carry their own px: at min-width the table gives them no
         // slack, and W–L/PF/PA ran together into one unreadable number.
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-lg border border-amber-200/70 bg-amber-50">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <thead className="bg-amber-200/60 text-left text-xs uppercase tracking-wide text-slate-600">
               <tr>
                 <th className="w-8 px-3 py-2 font-medium">#</th>
                 <th className="py-2 font-medium">Player</th>
@@ -74,7 +74,17 @@ export default function StandingsPage() {
               {data.standings.map((s, i) => (
                 <tr
                   key={s.id}
-                  className={`border-t border-slate-100 ${finalSet.has(s.id) ? "bg-emerald-50/60" : ""}`}
+                  // Alternating bands of sand — the deeper one over the table's own
+                  // pale sand. With eight columns the stripe is what carries the eye
+                  // from a name across to its points. A final-four row keeps its green:
+                  // that means something, so it outranks the stripe.
+                  className={`border-t border-amber-100/70 ${
+                    finalSet.has(s.id)
+                      ? "bg-emerald-100/60"
+                      : i % 2 === 1
+                        ? "bg-amber-100/60"
+                        : ""
+                  }`}
                 >
                   <td className="px-3 py-2 tabular-nums text-slate-400">{i + 1}</td>
                   <td className="py-2 font-medium">{s.name}</td>
