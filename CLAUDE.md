@@ -19,6 +19,11 @@ design decisions and the reasoning behind them — don't relitigate them.
 - Typecheck: `npm run typecheck` (`tsc --noEmit`)
 - Lint: `npm run lint` (ESLint flat config)
 - Dev: `npm run dev` (Next.js) · build: `npm run build`
+- Browser (Playwright MCP, for checking UI changes): `npm run setup:playwright` once,
+  then use the `playwright` MCP tools. Prefer looking at the rendered page over
+  reasoning about CSS — layout bugs (wrapping, overflow, columns running together)
+  don't show up in the stylesheet. See `scripts/playwright-mcp.sh` for why the config
+  is the shape it is.
 - DB: set `DATABASE_URL` (Neon) and `ADMIN_PIN` in `.env` (see `.env.example`); apply
   `schema.sql` once to create the tables. Admin endpoints expect the PIN in the
   `x-admin-pin` header. UI (the three views + Tailwind) is still pending — Phase 3.
