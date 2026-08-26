@@ -13,7 +13,7 @@ const tabs = [
 export function Nav() {
   const path = usePathname();
   return (
-    <nav className="sticky top-0 z-10 border-b border-amber-200 bg-amber-50">
+    <nav className="sticky top-0 z-10 border-b border-black/20 bg-amber-50">
       <div className="mx-auto flex max-w-2xl gap-1 px-2">
         {tabs.map((t) => {
           const active = t.href === "/" ? path === "/" : path.startsWith(t.href);
