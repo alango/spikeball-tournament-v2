@@ -10,7 +10,6 @@ import {
   adminMatch,
   adminLock,
   adminScore,
-  adminFinal,
   adminReset,
   type GameView,
 } from "../_lib/api";
@@ -89,31 +88,20 @@ export default function AdminPage() {
   const canGenerate = round === null || round.status === "locked";
   const canLock = round !== null && round.status === "active";
   const availableCount = players.length - unavailable.size;
+  // Locking confirms every score at once, so the server refuses while any game is
+  // still unscored (409). Mirror that rule here rather than letting the organizer
+  // press a button that can only fail.
+  const unscored = round?.games.filter((g) => g.status === "scheduled").length ?? 0;
 
   async function generate() {
     await run(() => adminMatch(pin, [...unavailable]), "Round generated.");
     setUnavailable(new Set());
   }
 
-  // ---- final ----
-  const [finalNames, setFinalNames] = useState<string[] | null>(null);
-  async function computeFinal() {
-    setMsg(null);
-    setErr(null);
-    try {
-      const r = await adminFinal(pin);
-      setFinalNames(r.finalFour.map((p) => p.name));
-      setMsg("Final four computed.");
-    } catch (e) {
-      setErr(e instanceof Error ? e.message : "Action failed");
-    }
-  }
-
   // ---- reset ----
   async function reset() {
     if (!confirm("Wipe ALL players, rounds, and games? This cannot be undone.")) return;
     await run(() => adminReset(pin), "Database reset.");
-    setFinalNames(null);
   }
 
   function signOut() {
@@ -218,18 +206,19 @@ export default function AdminPage() {
                 <AdminGameRow key={g.id} game={g} pin={pin} onSaved={refresh} />
               ))}
             </ul>
-            <Button onClick={() => run(() => adminLock(pin), "Round locked.")}>
+            <Button
+              onClick={() => run(() => adminLock(pin), "Round locked.")}
+              disabled={unscored > 0}
+            >
               Lock round
             </Button>
+            {unscored > 0 && (
+              <p className="mt-1 text-xs text-slate-400">
+                {unscored} game{unscored === 1 ? "" : "s"} still need
+                {unscored === 1 ? "s" : ""} a score.
+              </p>
+            )}
           </>
-        )}
-      </Section>
-
-      {/* Final */}
-      <Section title="Final four">
-        <Button onClick={computeFinal}>Compute from confirmed games</Button>
-        {finalNames && (
-          <p className="mt-2 text-sm text-emerald-800">{finalNames.join(", ")}</p>
         )}
       </Section>
 
@@ -311,11 +300,20 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-function Button({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
+function Button({
+  onClick,
+  children,
+  disabled = false,
+}: {
+  onClick: () => void;
+  children: React.ReactNode;
+  disabled?: boolean;
+}) {
   return (
     <button
       onClick={onClick}
-      className="mt-2 rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"
+      disabled={disabled}
+      className="mt-2 rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-emerald-600"
     >
       {children}
     </button>
@@ -378,15 +376,19 @@ function AdminGameRow({
           className="w-12 rounded border border-slate-300 px-2 py-1 text-center tabular-nums"
         />
         <span className="flex-1 text-sm">{teamName(game.teamB)}</span>
+      </div>
+      {err && <p className="mt-1 text-xs text-rose-600">{err}</p>}
+      {/* Below the scores rather than beside them, as on the round page: inline, the
+          full-width button crushed the team names into three lines on a phone. */}
+      <div className="mt-2 text-right">
         <button
           onClick={save}
           disabled={busy}
-          className="rounded bg-slate-700 px-2 py-1 text-xs font-medium text-white disabled:opacity-50"
+          className="rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
         >
-          {busy ? "…" : "Set"}
+          {busy ? "Saving…" : "Save score"}
         </button>
       </div>
-      {err && <p className="mt-1 text-xs text-rose-600">{err}</p>}
     </li>
   );
 }
