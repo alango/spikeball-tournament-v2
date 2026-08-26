@@ -19,7 +19,7 @@ A web app for running a one-day 2v2 spikeball (roundnet) tournament with
 - computes a skill rating per *individual* (not per team) from the game results,
 - selects the **top 4 players for a final** at the end.
 
-Scale: ~20–30 players, ~12 rounds, games to **15, win by 2**. Small stakes,
+Scale: ~20–30 players, ~12 rounds, games to **15**. Small stakes,
 for fun. Simplicity strongly preferred over accuracy.
 
 There is a **second future use case** (an ongoing ad-hoc league) — out of scope
@@ -205,9 +205,11 @@ Lifecycle (organizer keeps a human in the loop at the lock step):
   from their phone (-> `reported`); the organizer can override anything from an
   admin view; locking the round is the confirm. This distributes data entry
   without a real permissions system.
-- **Validation is what makes open reporting safe, not auth.** A game to 15 win-by-2
-  has a small set of legal final scores — the form must reject illegal entries
-  client- and server-side. A legal-but-wrong score self-heals at the confirm pass.
+- **Validation is what makes open reporting safe, not auth.** The form must reject
+  nonsense — a tie, a negative, a game nobody won to 15 — client- and server-side.
+  The margin is deliberately NOT checked: games get called short, and a pair who
+  can't report what they actually played will report nothing. A legal-but-wrong
+  score self-heals at the confirm pass.
 - **Conflicting reports:** last-write-wins + organizer override. Do NOT build
   conflict resolution.
 - **No player identity, no passwords.** One shared event link, no name-claiming,

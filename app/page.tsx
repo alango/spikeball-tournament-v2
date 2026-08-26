@@ -49,23 +49,23 @@ export default function StandingsPage() {
           <table className="w-full text-sm">
             <thead className="bg-amber-200/60 text-left text-xs uppercase tracking-wide text-slate-600">
               <tr>
-                <th className="w-8 px-3 py-2 font-medium">#</th>
+                <th className="w-8 px-3 py-2 text-center font-medium">#</th>
                 <th className="py-2 font-medium">Player</th>
-                <th className="w-14 py-2 text-right font-medium">Rating</th>
+                <th className="w-14 py-2 text-center font-medium">Rating</th>
                 <th
                   className="w-28 px-3 py-2 text-center font-medium sm:w-36"
                   title="One square per round, oldest first — W won, L lost, – sat out"
                 >
                   Rounds
                 </th>
-                <th className="w-12 whitespace-nowrap px-2 py-2 text-right font-medium">W–L</th>
-                <th className="w-10 px-2 py-2 text-right font-medium" title="Points for">
+                <th className="w-12 whitespace-nowrap px-2 py-2 text-center font-medium">W–L</th>
+                <th className="w-10 px-2 py-2 text-center font-medium" title="Points for">
                   PF
                 </th>
-                <th className="w-10 px-2 py-2 text-right font-medium" title="Points against">
+                <th className="w-10 px-2 py-2 text-center font-medium" title="Points against">
                   PA
                 </th>
-                <th className="w-12 px-3 py-2 text-right font-medium" title="Points difference">
+                <th className="w-12 px-3 py-2 text-center font-medium" title="Points difference">
                   Diff
                 </th>
               </tr>
@@ -86,19 +86,19 @@ export default function StandingsPage() {
                         : ""
                   }`}
                 >
-                  <td className="px-3 py-2 tabular-nums text-slate-400">{i + 1}</td>
+                  <td className="px-3 py-2 text-center tabular-nums text-slate-400">{i + 1}</td>
                   <td className="py-2 font-medium">{s.name}</td>
-                  <td className="py-2 text-right tabular-nums">{s.rating}</td>
+                  <td className="py-2 text-center tabular-nums">{s.rating}</td>
                   <td className="px-3 py-2 text-center">
                     <FormSquares form={s.form} tipBelow={i === 0} />
                   </td>
-                  <td className="whitespace-nowrap px-2 py-2 text-right tabular-nums text-slate-500">
+                  <td className="whitespace-nowrap px-2 py-2 text-center tabular-nums text-slate-500">
                     {s.wins}–{s.losses}
                   </td>
-                  <td className="px-2 py-2 text-right tabular-nums text-slate-500">{s.pointsFor}</td>
-                  <td className="px-2 py-2 text-right tabular-nums text-slate-500">{s.pointsAgainst}</td>
+                  <td className="px-2 py-2 text-center tabular-nums text-slate-500">{s.pointsFor}</td>
+                  <td className="px-2 py-2 text-center tabular-nums text-slate-500">{s.pointsAgainst}</td>
                   <td
-                    className={`px-3 py-2 text-right tabular-nums ${
+                    className={`px-3 py-2 text-center tabular-nums ${
                       s.pointsDiff > 0
                         ? "text-emerald-600"
                         : s.pointsDiff < 0
@@ -116,10 +116,6 @@ export default function StandingsPage() {
         </div>
       )}
 
-      <p className="mt-3 text-xs text-slate-400">
-        Rating is the official sort; W–L and points are the sanity check. Tap a square
-        for that round's score. Updates live.
-      </p>
     </div>
   );
 }

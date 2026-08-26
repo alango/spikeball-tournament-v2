@@ -99,7 +99,7 @@ export function fitRatings(
       }
     }
 
-    // Win/loss record (win-by-2 means no ties; guard against a stray equal score).
+    // Win/loss record (validation rejects ties; guard against a stray equal score).
     if (game.scoreA !== game.scoreB) {
       const aWon = game.scoreA > game.scoreB;
       for (const id of game.teamA) updateRecord(record, id, aWon);

@@ -2,7 +2,7 @@
 Web app for running a one-day 2v2 spikeball tournament with random partners.
 Generates round matchups; three player-facing views (standings table, the current
 round's matchups with inline score entry, and past results); takes player-reported
-scores, computes per-player skill ratings, picks a top-4 final. ~20–30 players, ~12 rounds, games to 15 win-by-2. For fun; favor
+scores, computes per-player skill ratings, picks a top-4 final. ~20–30 players, ~12 rounds, games to 15. For fun; favor
 simplicity over accuracy.
 
 **Read `SPEC.md` in full before planning or writing code.** It contains the
