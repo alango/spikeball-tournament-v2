@@ -6,12 +6,17 @@ import {
   getCurrentRound,
   getPlayers,
   adminVerify,
+  adminGetPlayers,
   adminAddPlayers,
+  adminSetSeeded,
+  adminGetSettings,
+  adminSetSeedSeparation,
   adminMatch,
   adminLock,
   adminScore,
   adminReset,
   type GameView,
+  type Player,
 } from "../_lib/api";
 import { validateScore } from "@/lib/scoring";
 import { Notice, StatusBadge, teamName } from "../_components/ui";
@@ -37,9 +42,15 @@ export default function AdminPage() {
 
   // Hooks must run unconditionally; these poll public reads regardless of auth.
   const roundPoll = usePoll(getCurrentRound);
-  const playersPoll = usePoll(getPlayers, 8000);
+  // Once the PIN is in, poll the roster authenticated: the `seeded` marks are only
+  // returned to an authorized caller (they are organizer-only, never player-facing).
+  const playersPoll = usePoll(
+    () => (authed && pin ? adminGetPlayers(pin) : getPlayers()),
+    8000,
+  );
   const round = roundPoll.data?.round ?? null;
   const players = playersPoll.data?.players ?? [];
+  const seededCount = players.filter((p) => p.seeded).length;
 
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -58,6 +69,49 @@ export default function AdminPage() {
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Action failed");
     }
+  }
+
+  // ---- seeding ----
+  // `saved` is the value the matcher will actually use; the text field is free to
+  // hold an in-progress edit without the round preview jumping around.
+  const [seedRounds, setSeedRounds] = useState("0");
+  const [seedRoundsSaved, setSeedRoundsSaved] = useState(0);
+
+  // Load the organizer-only reads the moment the PIN verifies. The roster refresh
+  // matters as much as the settings: the poll's first tick fires at mount, before
+  // `adminVerify` has resolved, so it hits the endpoint unauthenticated and gets a
+  // roster with `seeded` stripped. Without this the seeded marks stay invisible
+  // until the next tick — a whole poll interval of missing stars on every visit.
+  const refreshPlayers = playersPoll.refresh;
+  useEffect(() => {
+    if (!authed || !pin) return;
+    refreshPlayers();
+    adminGetSettings(pin)
+      .then(({ settings }) => {
+        setSeedRounds(String(settings.seedSeparationRounds));
+        setSeedRoundsSaved(settings.seedSeparationRounds);
+      })
+      .catch(() => {});
+  }, [authed, pin, refreshPlayers]);
+
+  async function saveSeedRounds() {
+    const n = Number(seedRounds);
+    if (!Number.isInteger(n) || n < 0) {
+      setErr("Enter a whole number of rounds (0 turns it off).");
+      return;
+    }
+    await run(
+      () => adminSetSeedSeparation(pin, n),
+      n === 0 ? "Seed separation off." : `Seeded players split for rounds 1–${n}.`,
+    );
+    setSeedRoundsSaved(n);
+  }
+
+  async function toggleSeeded(p: Player) {
+    await run(
+      () => adminSetSeeded(pin, p.id, !p.seeded),
+      `${p.name} ${p.seeded ? "unseeded" : "seeded"}.`,
+    );
   }
 
   // ---- roster ----
@@ -84,6 +138,11 @@ export default function AdminPage() {
       else next.add(id);
       return next;
     });
+
+  const nextRoundNo = (round?.roundNo ?? 0) + 1;
+  // The constraint only bites when it is switched on for this round AND there are
+  // at least two seeded players to keep apart.
+  const separatingNextRound = nextRoundNo <= seedRoundsSaved && seededCount >= 2;
 
   const canGenerate = round === null || round.status === "locked";
   const canLock = round !== null && round.status === "active";
@@ -148,9 +207,28 @@ export default function AdminPage() {
       {/* Roster */}
       <Section title={`Players (${players.length})`}>
         {players.length > 0 && (
-          <p className="mb-2 text-sm text-slate-600">
-            {players.map((p) => p.name).join(", ")}
-          </p>
+          <div className="mb-3">
+            <div className="flex flex-wrap gap-1.5">
+              {players.map((p) => (
+                <button
+                  key={p.id}
+                  onClick={() => toggleSeeded(p)}
+                  title={p.seeded ? "Seeded — tap to unseed" : "Tap to mark as seeded"}
+                  className={`rounded-full px-2.5 py-1 text-xs ${
+                    p.seeded
+                      ? "border border-amber-300 bg-amber-100 font-medium text-amber-800"
+                      : "border border-slate-300 bg-white text-slate-600"
+                  }`}
+                >
+                  {p.seeded ? `★ ${p.name}` : p.name}
+                </button>
+              ))}
+            </div>
+            <p className="mt-1 text-xs text-slate-400">
+              Tap a name to mark them seeded ({seededCount} seeded). Players never
+              see this.
+            </p>
+          </div>
         )}
         <textarea
           value={namesText}
@@ -160,6 +238,28 @@ export default function AdminPage() {
           className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
         />
         <Button onClick={addPlayers}>Add players</Button>
+      </Section>
+
+      {/* Seeding */}
+      <Section title="Seeding">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="text-sm text-slate-600" htmlFor="seedRounds">
+            Keep seeded players off the same team for the first
+          </label>
+          <input
+            id="seedRounds"
+            inputMode="numeric"
+            value={seedRounds}
+            onChange={(e) => setSeedRounds(e.target.value)}
+            className="w-14 rounded border border-slate-300 px-2 py-1 text-center text-sm tabular-nums"
+          />
+          <span className="text-sm text-slate-600">rounds</span>
+          <Button onClick={saveSeedRounds}>Save</Button>
+        </div>
+        <p className="mt-1 text-xs text-slate-400">
+          0 turns it off. It is a strong preference, not a hard rule — avoiding a
+          repeat partnership still wins if the two ever collide.
+        </p>
       </Section>
 
       {/* Round control */}
@@ -194,6 +294,12 @@ export default function AdminPage() {
                 </div>
                 <p className="mt-1 text-xs text-slate-400">{availableCount} playing</p>
               </div>
+            )}
+            {separatingNextRound && (
+              <p className="mb-1 text-xs text-amber-700">
+                Round {nextRoundNo} of {seedRoundsSaved}: the {seededCount} seeded
+                players will be split across teams.
+              </p>
             )}
             <Button onClick={generate}>Generate next round</Button>
           </>

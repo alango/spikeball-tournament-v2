@@ -59,15 +59,21 @@ export function tallyHistory(
   return { partnerCount, oppCount, sitCount, lastSitOut };
 }
 
-/** Assemble the full {@link MatcherState} the round matcher consumes. */
+/**
+ * Assemble the full {@link MatcherState} the round matcher consumes. `seeded` is
+ * roster metadata (the organizer's marks), not tallied history — it is passed
+ * through so the matcher can keep seeded players off the same team when the
+ * caller asks for it.
+ */
 export function buildMatcherState(
   playerIds: PlayerId[],
   games: Pick<Game, "teamA" | "teamB">[],
   rounds: RoundSitOut[],
   rating: Ratings,
+  seeded: PlayerId[] = [],
 ): MatcherState {
   const tally = tallyHistory(games, rounds);
-  return { playerIds, ...tally, rating };
+  return { playerIds, ...tally, rating, seeded };
 }
 
 /** Games that move the live board: reported + confirmed (SPEC §4). */

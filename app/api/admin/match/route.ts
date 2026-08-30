@@ -55,12 +55,21 @@ export async function POST(req: Request) {
     const roster = players.map((p) => p.id);
     // Match off confirmed results (by lock time, all prior games are confirmed).
     const ratings = fitRatings(roster, confirmedGames(toRatingGames(gameRows))).ratings;
-    const state = buildMatcherState(roster, gameRows, rounds, ratings);
-
-    const seed = body.seed ?? Math.floor(Math.random() * 1e9);
-    const round = makeRound(state, { unavailable: body.unavailable ?? [], seed });
+    const seeded = players.filter((p) => p.seeded).map((p) => p.id);
+    const state = buildMatcherState(roster, gameRows, rounds, ratings, seeded);
 
     const nextRound = meta.currentRound + 1;
+    // "Don't pair seeded players for the first N rounds" — the round being built is
+    // one of them while nextRound <= N (N = 0 turns the whole thing off).
+    const separateSeeded = nextRound <= meta.seedSeparationRounds;
+
+    const seed = body.seed ?? Math.floor(Math.random() * 1e9);
+    const round = makeRound(state, {
+      unavailable: body.unavailable ?? [],
+      separateSeeded,
+      seed,
+    });
+
     await insertRound(nextRound, round.sitOut);
     await insertGames(nextRound, round.games);
     await setCurrentRound(nextRound);

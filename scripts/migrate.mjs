@@ -12,7 +12,8 @@ if (!url) {
 const sql = neon(url);
 const schema = readFileSync(new URL("../schema.sql", import.meta.url), "utf8");
 
-// schema.sql has no semicolons inside literals, so a naive split is safe here.
+// A naive split is safe only while schema.sql keeps semicolons out of literals
+// AND out of comments — a `;` in a `--` comment splits a statement mid-line.
 const statements = schema
   .split(";")
   .map((s) => s.trim())

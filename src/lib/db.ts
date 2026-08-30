@@ -50,6 +50,11 @@ export interface Meta {
   currentRound: number;
   phase: "rounds" | "final";
   finalFour: PlayerId[];
+  /**
+   * Keep seeded players off the same team for rounds 1..N. 0 disables it. Read by
+   * the match route, which turns it into the matcher's `separateSeeded` flag.
+   */
+  seedSeparationRounds: number;
 }
 
 type RawGame = {
@@ -90,28 +95,53 @@ export function toRatingGames(rows: GameRow[]): Game[] {
 // ---- Players ---------------------------------------------------------------
 
 export async function getPlayers(): Promise<Player[]> {
-  return (await sql()`select id, name from players order by id`) as Player[];
+  return (await sql()`select id, name, seeded from players order by id`) as Player[];
 }
 
 export async function insertPlayers(names: string[]): Promise<Player[]> {
   const created: Player[] = [];
   for (const name of names) {
     const rows = (await sql()`
-      insert into players (name) values (${name}) returning id, name
+      insert into players (name) values (${name}) returning id, name, seeded
     `) as Player[];
     created.push(rows[0]);
   }
   return created;
 }
 
+/** Organizer toggles a player's seeded mark. Returns null if the id is unknown. */
+export async function setPlayerSeeded(
+  id: PlayerId,
+  seeded: boolean,
+): Promise<Player | null> {
+  const rows = (await sql()`
+    update players set seeded = ${seeded} where id = ${id} returning id, name, seeded
+  `) as Player[];
+  return rows.length ? rows[0] : null;
+}
+
 // ---- Meta ------------------------------------------------------------------
 
 export async function getMeta(): Promise<Meta> {
   const rows = (await sql()`
-    select current_round, phase, final_four from meta where id = 1
-  `) as Array<{ current_round: number; phase: "rounds" | "final"; final_four: number[] }>;
+    select current_round, phase, final_four, seed_separation_rounds from meta where id = 1
+  `) as Array<{
+    current_round: number;
+    phase: "rounds" | "final";
+    final_four: number[];
+    seed_separation_rounds: number;
+  }>;
   const m = rows[0];
-  return { currentRound: m.current_round, phase: m.phase, finalFour: m.final_four };
+  return {
+    currentRound: m.current_round,
+    phase: m.phase,
+    finalFour: m.final_four,
+    seedSeparationRounds: m.seed_separation_rounds,
+  };
+}
+
+export async function setSeedSeparationRounds(rounds: number): Promise<void> {
+  await sql()`update meta set seed_separation_rounds = ${rounds} where id = 1`;
 }
 
 export async function setCurrentRound(round: number): Promise<void> {
@@ -224,7 +254,11 @@ export async function overrideScore(
 
 // ---- Reset -----------------------------------------------------------------
 
-/** Wipe all tournament data and reset meta to a fresh tournament. Destructive. */
+/**
+ * Wipe all tournament data and reset meta to a fresh tournament. Destructive.
+ * `seed_separation_rounds` deliberately survives: it is organizer configuration,
+ * not tournament data (the seeded marks themselves go with the players).
+ */
 export async function resetAll(): Promise<void> {
   await sql()`truncate table games, rounds, players restart identity cascade`;
   await sql()`update meta set current_round = 0, phase = 'rounds', final_four = '{}' where id = 1`;

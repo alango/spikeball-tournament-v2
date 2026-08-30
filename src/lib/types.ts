@@ -11,6 +11,11 @@ export type Pair = [PlayerId, PlayerId];
 export interface Player {
   id: PlayerId;
   name: string;
+  /**
+   * Organizer-marked "seeded" (the strong players). Purely a matcher input — it is
+   * never shown to players and never touches the rating fit (SPEC §3).
+   */
+  seeded: boolean;
 }
 
 export type GameStatus = "scheduled" | "reported" | "confirmed";
@@ -59,6 +64,11 @@ export interface MatcherState {
   lastSitOut: PlayerId[];
   /** Latest ratings from the fit; all-equal in round 1 (balance term inert). */
   rating: Ratings;
+  /**
+   * Roster players marked seeded. Only consulted when the caller asks for seeded
+   * separation this round (`MatcherOptions.separateSeeded`).
+   */
+  seeded: PlayerId[];
 }
 
 /** Order-independent key for a pair of players. */

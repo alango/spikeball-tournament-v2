@@ -124,6 +124,28 @@ must appear with varied partners to separate their skill from teammates'). Do NO
 let balance outweigh partner variety, or you degrade the ratings the matcher runs
 on.
 
+### Seeded players (opening-rounds separation)
+
+The organizer can mark players as **seeded** (the known-strong ones) and set
+"don't pair seeded players for the first **N** rounds" (N = 0 turns it off). While
+`round_no <= N`, a team made of two seeded players carries its own penalty, added
+to the game cost as a flat charge (a team either is such a pair or isn't — nothing
+to square).
+
+- It is a **soft** constraint, like partner-repeat: large-but-finite, so if it ever
+  collides with something it can't satisfy the matcher picks the least-bad round
+  rather than failing.
+- It slots into the ordering **below partner-repeat and above opponent-repeat**:
+  `partner >> seededPair > opponent > balance`. Trading a repeat partnership for a
+  split seeded pair is a net loss and gets rejected — partner variety, which the
+  ratings' identifiability rests on, still wins. In practice the two never collide
+  (few seeded players, few rounds with the constraint on).
+- Seeded is **organizer-only**: it is a matcher input, never shown in a
+  player-facing view, and it never touches the rating fit. It is roster metadata
+  (a `players.seeded` column), and N lives in `meta`.
+- Only *partnering* is constrained. Seeded players meeting as **opponents** is
+  fine — desirable, even — and is left to the ordinary opponent-variety term.
+
 ### Algorithm: greedy seed + random-swap hill-climbing
 1. Seed a valid round (forced sit-outs first, then fairness sit-outs from the
    available pool, then a random legal assignment of the remaining players).
@@ -176,12 +198,13 @@ So: board fit includes `reported` + `confirmed`. Final-four selection includes
 ## 5. Data model & round lifecycle
 
 Tables (use the Postgres on Vercel — see §7):
-- **players**: id, name
+- **players**: id, name, seeded (organizer's seed mark; matcher input only)
 - **games**: id, round_no, team_a (2 player ids), team_b (2 player ids),
   score_a, score_b, status (`scheduled` -> `reported` -> `confirmed`)
 - **rounds**: round_no, status (`active` / `locked`), sit_out (player ids — holds
   both forced and fairness sit-outs; no need to record which was which)
-- **meta**: current_round, phase (`rounds` / `final`), final_four
+- **meta**: current_round, phase (`rounds` / `final`), final_four,
+  seed_separation_rounds (the N above)
 
 No ratings table.
 

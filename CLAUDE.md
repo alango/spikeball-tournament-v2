@@ -32,8 +32,9 @@ design decisions and the reasoning behind them — don't relitigate them.
 - **Ratings are derived, never stored.** Compute the ridge fit on every board read
   from the games table. Live board includes `reported` games; final-four selection
   uses `confirmed` only.
-- **Matcher cost weights: partner >> opponent > balance.** This ordering protects
-  rating identifiability — do not let balance dominate partner variety.
+- **Matcher cost weights: partner >> seededPair > opponent > balance.** This
+  ordering protects rating identifiability — do not let balance dominate partner
+  variety, and keep the seeded-separation term below partner-repeat.
 
 ## Where the real risk is
 The rating fitter and the round matcher are the only non-trivial code. Build them

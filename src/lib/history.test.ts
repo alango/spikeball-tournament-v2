@@ -59,6 +59,12 @@ describe("buildMatcherState", () => {
     expect(state.rating).toBe(rating);
     expect(state.sitCount[5]).toBe(1);
     expect(state.lastSitOut).toEqual([2, 4]);
+    expect(state.seeded).toEqual([]); // no seeded roster marks supplied
+  });
+
+  it("passes the seeded roster marks through untouched", () => {
+    const state = buildMatcherState([1, 2, 3, 4, 5, 6], games, rounds, {}, [2, 5]);
+    expect(state.seeded).toEqual([2, 5]);
   });
 });
 

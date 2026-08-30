@@ -3,8 +3,9 @@
 -- round lifecycle, and a single meta row are persisted.
 
 create table if not exists players (
-  id   serial primary key,
-  name text not null
+  id     serial primary key,
+  name   text    not null,
+  seeded boolean not null default false  -- organizer mark, matcher input only
 );
 
 create table if not exists rounds (
@@ -32,7 +33,14 @@ create table if not exists meta (
   id            int  primary key default 1 check (id = 1),
   current_round int  not null default 0,
   phase         text not null default 'rounds' check (phase in ('rounds', 'final')),
-  final_four    int[] not null default '{}'
+  final_four    int[] not null default '{}',
+  -- Seeded players are kept off the same team for rounds 1..N (0 = off, SPEC §3).
+  seed_separation_rounds int not null default 0
 );
 
 insert into meta (id) values (1) on conflict (id) do nothing;
+
+-- Migrations for databases created before the seeding feature. Both are no-ops on
+-- a fresh schema, so `npm run db:setup` stays idempotent.
+alter table players add column if not exists seeded boolean not null default false;
+alter table meta add column if not exists seed_separation_rounds int not null default 0;

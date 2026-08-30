@@ -61,6 +61,13 @@ export interface RoundView {
 export interface Player {
   id: number;
   name: string;
+  /** Organizer-only; present only on PIN-authenticated reads (see the route). */
+  seeded?: boolean;
+}
+
+export interface Settings {
+  /** Keep seeded players off the same team for rounds 1..N; 0 disables it. */
+  seedSeparationRounds: number;
 }
 
 async function getJson<T>(url: string): Promise<T> {
@@ -70,9 +77,21 @@ async function getJson<T>(url: string): Promise<T> {
   return json as T;
 }
 
-async function postJson<T>(url: string, body: unknown, pin?: string): Promise<T> {
+async function getJsonAuthed<T>(url: string, pin: string): Promise<T> {
+  const res = await fetch(url, { cache: "no-store", headers: { "x-admin-pin": pin } });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+  return json as T;
+}
+
+async function postJson<T>(
+  url: string,
+  body: unknown,
+  pin?: string,
+  method: "POST" | "PATCH" = "POST",
+): Promise<T> {
   const res = await fetch(url, {
-    method: "POST",
+    method,
     headers: {
       "content-type": "application/json",
       ...(pin ? { "x-admin-pin": pin } : {}),
@@ -97,8 +116,20 @@ export const reportScore = (gameId: number, scoreA: number, scoreB: number) =>
 // ---- Admin (PIN-gated) ----
 export const adminVerify = (pin: string) =>
   postJson<{ ok: true }>("/api/admin/verify", {}, pin);
+export const adminGetPlayers = (pin: string) =>
+  getJsonAuthed<{ players: Player[] }>("/api/admin/players", pin);
 export const adminAddPlayers = (pin: string, names: string[]) =>
   postJson<{ players: Player[] }>("/api/admin/players", { names }, pin);
+export const adminSetSeeded = (pin: string, id: number, seeded: boolean) =>
+  postJson<{ player: Player }>("/api/admin/players", { id, seeded }, pin, "PATCH");
+export const adminGetSettings = (pin: string) =>
+  getJsonAuthed<{ settings: Settings }>("/api/admin/settings", pin);
+export const adminSetSeedSeparation = (pin: string, seedSeparationRounds: number) =>
+  postJson<{ settings: Settings }>(
+    "/api/admin/settings",
+    { seedSeparationRounds },
+    pin,
+  );
 export const adminMatch = (pin: string, unavailable: number[]) =>
   postJson<{ round: RoundView }>("/api/admin/match", { unavailable }, pin);
 export const adminLock = (pin: string) =>
