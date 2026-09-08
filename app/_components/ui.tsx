@@ -72,15 +72,13 @@ function Tip({
 }
 
 /**
- * Squares per row in the round grid — mirrors `FORM_ROW` in `src/lib/views.ts`.
- * A ~12-round day, planned for up to 15, lays out as 3 rows of 5; a longer one
- * just grows another row.
+ * Shorter than they are wide: height is what the standings pay for twice over (a
+ * ~12-round day wraps to two rows, in every one of ~20 player rows), while the width
+ * is what carries the W/L glyph. Boxes tighten further below `sm` so a full row
+ * still fits a phone-width column.
  */
-const FORM_COLS = 5;
-
-/** Squares tighten below `sm` so five still fit a phone-width column. */
 const FORM_BOX =
-  "flex h-4 w-4 items-center justify-center rounded text-[9px] font-semibold sm:h-5 sm:w-5 sm:text-[11px]";
+  "flex h-3 w-4 items-center justify-center rounded-sm text-[9px] font-semibold leading-none sm:h-4 sm:w-5 sm:text-[11px]";
 
 const FORM_STYLE: Record<FormCell["outcome"], { cls: string; glyph: string; label: string }> = {
   win: { cls: "bg-emerald-100 text-emerald-700", glyph: "W", label: "Won" },
@@ -91,10 +89,18 @@ const FORM_STYLE: Record<FormCell["outcome"], { cls: string; glyph: string; labe
 };
 
 /**
+ * Squares per row. Six keeps a ~12-round day to two rows while staying narrow
+ * enough to leave W–L and the points columns on a phone screen (SPEC §6 wants
+ * rating and record read side by side). It was five, which spent a whole extra
+ * row of height on a sixth round.
+ */
+const FORM_COLS = 6;
+
+/**
  * A player's tournament so far as one square per round, reading left-to-right in
- * round order and wrapping every {@link FORM_COLS} — 15 rounds sit as 3 rows of 5,
- * and a longer day simply adds a row. The grid is padded out to a whole row so every
- * player's round N lands in the same column.
+ * round order and wrapping every {@link FORM_COLS}. `formMap` gives every player a
+ * cell per round, so rows are column-aligned without padding the grid out — padding
+ * only cost width, since every row has the same number of squares anyway.
  */
 export function FormSquares({
   form,
@@ -107,20 +113,23 @@ export function FormSquares({
    */
   tipBelow?: boolean;
 }) {
-  const slots = Math.max(FORM_COLS, Math.ceil(form.length / FORM_COLS) * FORM_COLS);
+  // Exactly as many tracks as there are squares to put in them, up to FORM_COLS, at
+  // max-content each. Tailwind's grid-cols-N is minmax(0, 1fr), which both squashes
+  // the squares when the column is tight and reserves empty tracks when a day is
+  // shorter than one full row — so the track list is set here instead.
+  const cols = Math.min(form.length, FORM_COLS);
   return (
-    <span className="inline-grid grid-cols-5 gap-0.5 align-middle">
-      {Array.from({ length: slots }, (_, i) =>
-        form[i] ? (
-          <FormSquare
-            key={form[i].roundNo}
-            cell={form[i]}
-            tipBelow={tipBelow && i < FORM_COLS}
-          />
-        ) : (
-          <span key={`pad${i}`} aria-hidden className={FORM_BOX} />
-        ),
-      )}
+    <span
+      className="inline-grid gap-x-0.5 gap-y-px align-middle"
+      style={{ gridTemplateColumns: `repeat(${cols}, max-content)` }}
+    >
+      {form.map((cell, i) => (
+        <FormSquare
+          key={cell.roundNo}
+          cell={cell}
+          tipBelow={tipBelow && i < FORM_COLS}
+        />
+      ))}
     </span>
   );
 }

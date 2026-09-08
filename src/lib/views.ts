@@ -36,13 +36,6 @@ export function roundView(round: RoundRow, games: GameRow[], names: NameMap) {
 // the board (SPEC §4) — nothing new is persisted for them.
 
 /**
- * Squares per row in the standings' round grid. A tournament runs ~12 rounds and
- * is planned for up to 15, which lays out as 3 rows of 5; more rounds than that
- * simply add rows. Mirrored by `FORM_COLS` in `app/_components/ui.tsx`.
- */
-export const FORM_ROW = 5;
-
-/**
  * What a player did in one round: played and won/lost, played but the game has no
  * score yet, sat out — or `none`, for a player who wasn't on the roster yet (it
  * keeps every row's round N in the same column).
