@@ -134,6 +134,12 @@ export const adminMatch = (pin: string, unavailable: number[]) =>
   postJson<{ round: RoundView }>("/api/admin/match", { unavailable }, pin);
 export const adminLock = (pin: string) =>
   postJson<{ ok: true; round: number }>("/api/admin/lock", {}, pin);
+export const adminCancel = (pin: string) =>
+  postJson<{ ok: true; cancelled: number; discarded: number }>(
+    "/api/admin/cancel",
+    {},
+    pin,
+  );
 export const adminScore = (pin: string, gameId: number, scoreA: number, scoreB: number) =>
   postJson<{ game: GameView }>("/api/admin/score", { gameId, scoreA, scoreB }, pin);
 export const adminFinal = (pin: string) =>

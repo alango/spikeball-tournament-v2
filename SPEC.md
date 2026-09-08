@@ -220,6 +220,20 @@ Lifecycle (organizer keeps a human in the loop at the lock step):
    round is matched off it.
 4. Repeat. After round 12 confirm, read top 4 off confirmed data -> the final.
 
+**Cancelling a round.** While a round is still `active` the organizer can discard it
+outright — the usual reason being that someone should have been marked unavailable
+and wasn't. This deletes the round's games and its `rounds` row and rewinds
+`current_round`, after which the round is simply generated again (with the sit-out
+now set). Deleting the rows is the entire operation: partner/opponent/sit counts,
+ratings and the standings grid are all derived from those rows on read (§4), so they
+stop counting the round the moment it is gone — including `sit_count`, so its
+sit-outs are owed a sit again, and the round pointer, so an opening-rounds seeding
+constraint (§3) applies to the regenerated round exactly as it did to the original.
+Any scores already reported against the round go with it.
+
+Only `active` rounds. A locked round's games are `confirmed` — the integrity gate the
+final-four cut reads — so undoing a lock is deliberately not offered.
+
 ---
 
 ## 6. Score entry (the only genuinely risky UX)

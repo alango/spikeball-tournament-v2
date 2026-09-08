@@ -181,6 +181,34 @@ export async function lockRound(roundNo: number): Promise<void> {
   await sql()`update rounds set status = 'locked' where round_no = ${roundNo}`;
 }
 
+/**
+ * Discard a round entirely and rewind the round pointer, so the organizer can
+ * regenerate it (e.g. they forgot to sit someone out). Deleting the rows is the
+ * whole job: partner/opponent/sit counts, ratings and the standings grid are all
+ * derived on read from `games` + `rounds` (SPEC §4), so they simply stop counting
+ * this round. Any scores reported against it go with it.
+ *
+ * Games must go before the round row (`games_round_no_fkey` has no ON DELETE), and
+ * all three writes share one transaction so a partial failure can't strand a round
+ * with no games or a pointer past the last round.
+ */
+export async function cancelRound(roundNo: number): Promise<void> {
+  const q = sql();
+  await q.transaction([
+    q`delete from games where round_no = ${roundNo}`,
+    q`delete from rounds where round_no = ${roundNo}`,
+    q`update meta set current_round = ${roundNo - 1} where id = 1`,
+  ]);
+}
+
+/** Games in a round that already carry a score — what a cancel would throw away. */
+export async function countScored(roundNo: number): Promise<number> {
+  const rows = (await sql()`
+    select count(*)::int as c from games where round_no = ${roundNo} and status <> 'scheduled'
+  `) as Array<{ c: number }>;
+  return rows[0].c;
+}
+
 // ---- Games -----------------------------------------------------------------
 
 export async function getGames(): Promise<GameRow[]> {

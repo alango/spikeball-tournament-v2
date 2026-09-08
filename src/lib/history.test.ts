@@ -48,6 +48,35 @@ describe("tallyHistory", () => {
     const t = tallyHistory([], []);
     expect(t).toEqual({ partnerCount: {}, oppCount: {}, sitCount: {}, lastSitOut: [] });
   });
+
+  /**
+   * What makes cancelling a round safe (SPEC §5): the tally is a pure fold over the
+   * rows, carrying nothing between rounds. Deleting the round's game and round rows
+   * — all a cancel does — therefore drops its contribution completely, leaving the
+   * state the next round is built from exactly as it was beforehand.
+   */
+  it("drops a cancelled round's contribution entirely", () => {
+    const withRound2 = tallyHistory(games, rounds);
+    // A cancel deletes round 2's rows; round 1's are untouched.
+    const cancelled = tallyHistory(games.slice(0, 1), rounds.slice(0, 1));
+
+    // Its sit-outs are owed a sit again, so the fairness pick sees them as unsat.
+    expect(withRound2.sitCount[2]).toBe(1);
+    expect(withRound2.sitCount[4]).toBe(1);
+    expect(cancelled.sitCount).toEqual({ 5: 1, 6: 1 });
+
+    // Its partnerships and match-ups are forgotten, freeing them to be drawn again.
+    expect(withRound2.partnerCount[pairKey(1, 3)]).toBe(1);
+    expect(cancelled.partnerCount[pairKey(1, 3)]).toBeUndefined();
+    expect(cancelled.partnerCount[pairKey(5, 6)]).toBeUndefined();
+    expect(cancelled.oppCount[pairKey(1, 5)]).toBeUndefined();
+    // Round 1's is untouched.
+    expect(cancelled.partnerCount[pairKey(1, 2)]).toBe(1);
+
+    // And the back-to-back tie-break falls back to the round before it.
+    expect(withRound2.lastSitOut).toEqual([2, 4]);
+    expect(cancelled.lastSitOut).toEqual([5, 6]);
+  });
 });
 
 describe("buildMatcherState", () => {

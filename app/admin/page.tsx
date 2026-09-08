@@ -13,6 +13,7 @@ import {
   adminSetSeedSeparation,
   adminMatch,
   adminLock,
+  adminCancel,
   adminScore,
   adminReset,
   type GameView,
@@ -155,6 +156,19 @@ export default function AdminPage() {
   async function generate() {
     await run(() => adminMatch(pin, [...unavailable]), "Round generated.");
     setUnavailable(new Set());
+  }
+
+  // Discard the active round so it can be rebuilt — typically because someone
+  // should have been sat out. Afterwards the panel falls back to its generate
+  // state, where the unavailable picker already lives.
+  async function cancelRound() {
+    if (!round) return;
+    const scored = round.games.filter((g) => g.status !== "scheduled").length;
+    const warning = scored
+      ? ` ${scored} reported score${scored === 1 ? "" : "s"} will be discarded.`
+      : "";
+    if (!confirm(`Cancel round ${round.roundNo} and its matchups?${warning}`)) return;
+    await run(() => adminCancel(pin), `Round ${round.roundNo} cancelled.`);
   }
 
   // ---- reset ----
@@ -312,12 +326,20 @@ export default function AdminPage() {
                 <AdminGameRow key={g.id} game={g} pin={pin} onSaved={refresh} />
               ))}
             </ul>
-            <Button
-              onClick={() => run(() => adminLock(pin), "Round locked.")}
-              disabled={unscored > 0}
-            >
-              Lock round
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                onClick={() => run(() => adminLock(pin), "Round locked.")}
+                disabled={unscored > 0}
+              >
+                Lock round
+              </Button>
+              <button
+                onClick={cancelRound}
+                className="mt-2 rounded border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+              >
+                Cancel round
+              </button>
+            </div>
             {unscored > 0 && (
               <p className="mt-1 text-xs text-slate-400">
                 {unscored} game{unscored === 1 ? "" : "s"} still need
