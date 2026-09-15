@@ -63,6 +63,11 @@ export interface Player {
   name: string;
   /** Organizer-only; present only on PIN-authenticated reads (see the route). */
   seeded?: boolean;
+  /**
+   * Games this player appears in. Organizer-only, like `seeded`. Drives the
+   * remove button: only a player with zero games can be deleted.
+   */
+  games?: number;
 }
 
 export interface Settings {
@@ -88,7 +93,7 @@ async function postJson<T>(
   url: string,
   body: unknown,
   pin?: string,
-  method: "POST" | "PATCH" = "POST",
+  method: "POST" | "PATCH" | "DELETE" = "POST",
 ): Promise<T> {
   const res = await fetch(url, {
     method,
@@ -122,6 +127,8 @@ export const adminAddPlayers = (pin: string, names: string[]) =>
   postJson<{ players: Player[] }>("/api/admin/players", { names }, pin);
 export const adminSetSeeded = (pin: string, id: number, seeded: boolean) =>
   postJson<{ player: Player }>("/api/admin/players", { id, seeded }, pin, "PATCH");
+export const adminDeletePlayer = (pin: string, id: number) =>
+  postJson<{ ok: true }>("/api/admin/players", { id }, pin, "DELETE");
 export const adminGetSettings = (pin: string) =>
   getJsonAuthed<{ settings: Settings }>("/api/admin/settings", pin);
 export const adminSetSeedSeparation = (pin: string, seedSeparationRounds: number) =>

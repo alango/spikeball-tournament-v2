@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { usePoll } from "../_lib/usePoll";
 import {
   getCurrentRound,
@@ -9,6 +9,7 @@ import {
   adminGetPlayers,
   adminAddPlayers,
   adminSetSeeded,
+  adminDeletePlayer,
   adminGetSettings,
   adminSetSeedSeparation,
   adminMatch,
@@ -52,6 +53,18 @@ export default function AdminPage() {
   const round = roundPoll.data?.round ?? null;
   const players = playersPoll.data?.players ?? [];
   const seededCount = players.filter((p) => p.seeded).length;
+
+  // Both roster lists below read from this. The API returns players by id (i.e.
+  // the order they were added), which is no help when you are hunting for one name
+  // among thirty. `sensitivity: "base"` keeps a lowercase name filed under its own
+  // letter rather than after Z.
+  const byName = useMemo(
+    () =>
+      [...players].sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
+      ),
+    [players],
+  );
 
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -113,6 +126,14 @@ export default function AdminPage() {
       () => adminSetSeeded(pin, p.id, !p.seeded),
       `${p.name} ${p.seeded ? "unseeded" : "seeded"}.`,
     );
+  }
+
+  // Only offered for players with no games — someone added by mistake, or who never
+  // turned up. Anyone who has played stays: their rows are what the ratings and the
+  // standings grid are derived from.
+  async function removePlayer(p: Player) {
+    if (!confirm(`Remove ${p.name} from the roster?`)) return;
+    await run(() => adminDeletePlayer(pin, p.id), `${p.name} removed.`);
   }
 
   // ---- roster ----
@@ -223,24 +244,44 @@ export default function AdminPage() {
         {players.length > 0 && (
           <div className="mb-3">
             <div className="flex flex-wrap gap-1.5">
-              {players.map((p) => (
-                <button
+              {byName.map((p) => (
+                // A chip is two controls, so it can't be one button: the name toggles
+                // seeded, the × removes. The × is only rendered for a player with no
+                // games — the server enforces the same rule.
+                <span
                   key={p.id}
-                  onClick={() => toggleSeeded(p)}
-                  title={p.seeded ? "Seeded — tap to unseed" : "Tap to mark as seeded"}
-                  className={`rounded-full px-2.5 py-1 text-xs ${
+                  className={`inline-flex items-center rounded-full text-xs ${
                     p.seeded
                       ? "border border-amber-300 bg-amber-100 font-medium text-amber-800"
                       : "border border-slate-300 bg-white text-slate-600"
                   }`}
                 >
-                  {p.seeded ? `★ ${p.name}` : p.name}
-                </button>
+                  <button
+                    onClick={() => toggleSeeded(p)}
+                    title={p.seeded ? "Seeded — tap to unseed" : "Tap to mark as seeded"}
+                    className={`py-1 pl-2.5 ${p.games === 0 ? "pr-1" : "pr-2.5"}`}
+                  >
+                    {p.seeded ? `★ ${p.name}` : p.name}
+                  </button>
+                  {p.games === 0 && (
+                    <button
+                      onClick={() => removePlayer(p)}
+                      title={`Remove ${p.name} — no games played`}
+                      aria-label={`Remove ${p.name}`}
+                      className="py-1 pl-1 pr-2 text-sm leading-none text-slate-400 hover:text-rose-600"
+                    >
+                      ×
+                    </button>
+                  )}
+                </span>
               ))}
             </div>
             <p className="mt-1 text-xs text-slate-400">
-              Tap a name to mark them seeded ({seededCount} seeded). Players never
-              see this.
+              {/* The space between the expression and "seeded" needs to be explicit:
+                  written as a plain literal it renders "(8seeded)". */}
+              Tap a name to mark them seeded ({seededCount}
+              {" seeded). Players never see this. × removes someone who "}
+              hasn&apos;t played a game yet.
             </p>
           </div>
         )}
@@ -292,7 +333,7 @@ export default function AdminPage() {
                   Unavailable this round (forced sit-out)
                 </p>
                 <div className="flex flex-wrap gap-1.5">
-                  {players.map((p) => (
+                  {byName.map((p) => (
                     <button
                       key={p.id}
                       onClick={() => toggle(p.id)}

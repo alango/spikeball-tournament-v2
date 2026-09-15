@@ -46,6 +46,11 @@ export interface RoundRow {
   sitOut: PlayerId[];
 }
 
+/** A roster row with its game count, for the admin roster view. */
+export interface PlayerWithCount extends Player {
+  games: number;
+}
+
 export interface Meta {
   currentRound: number;
   phase: "rounds" | "final";
@@ -107,6 +112,54 @@ export async function insertPlayers(names: string[]): Promise<Player[]> {
     created.push(rows[0]);
   }
   return created;
+}
+
+/**
+ * The roster plus how many games each player appears in — the admin roster read.
+ * The count is what gates removal (only a player with zero games can be deleted),
+ * so the organizer never sees a remove button that can only fail.
+ */
+export async function getPlayersWithCounts(): Promise<PlayerWithCount[]> {
+  return (await sql()`
+    select p.id, p.name, p.seeded,
+           (select count(*)::int from games g
+             where p.id = any(g.team_a) or p.id = any(g.team_b)) as games
+    from players p order by p.id
+  `) as PlayerWithCount[];
+}
+
+/**
+ * Remove a player who never played. Refuses (returns "played") if any game
+ * references them: games carry ids in `team_a`/`team_b` with no FK, so deleting a
+ * player who appears in one would leave rows pointing at nothing, and every derived
+ * number — ratings, partner/opponent counts, the standings grid — reads those rows.
+ *
+ * Their id is also stripped from `rounds.sit_out`, which is NOT covered by the
+ * games check: a player can accrue sit-outs without ever being in a game (exactly
+ * what happened to the three no-shows on the first tournament's roster). Leaving
+ * the id behind would keep writing a "sat" square for a player who no longer
+ * exists. Both writes share a transaction so one can't land without the other.
+ */
+export async function deletePlayer(
+  id: PlayerId,
+): Promise<"deleted" | "played" | "missing"> {
+  const found = (await sql()`select id from players where id = ${id}`) as Array<{ id: number }>;
+  if (found.length === 0) return "missing";
+
+  const used = (await sql()`
+    select 1 from games where ${id} = any(team_a) or ${id} = any(team_b) limit 1
+  `) as unknown[];
+  if (used.length > 0) return "played";
+
+  const q = sql();
+  await q.transaction([
+    q`update rounds set sit_out = (
+        select coalesce(array_agg(x order by ord), '{}')
+        from unnest(sit_out) with ordinality as t(x, ord)
+        where x <> ${id})`,
+    q`delete from players where id = ${id}`,
+  ]);
+  return "deleted";
 }
 
 /** Organizer toggles a player's seeded mark. Returns null if the id is unknown. */
