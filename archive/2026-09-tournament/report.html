@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nine Rounds, Sixty-Nine Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --ground: #F1F2EF;
+    --surface: #FFFFFF;
+    --surface-2: #E9EBE6;
+    --ink: #191D19;
+    --ink-2: #3D453D;
+    --muted: #5C645C;
+    --rule: #D5DAD3;
+    --rule-strong: #B6BEB4;
+    --s1: #BF4A22;
+    --s2: #00897B;
+    --s1-soft: #F2DFD6;
+    --good: #3C7A4E;
+    --good-bg: #E1ECE3;
+    --caution: #8C6D10;
+    --caution-bg: #F0E8D0;
+    --neutral-chip: #4A5568;
+    --neutral-chip-bg: #E2E5E9;
+
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #121512;
+      --surface: #1C201C;
+      --surface-2: #252A25;
+      --ink: #E7EAE5;
+      --ink-2: #C3C9C1;
+      --muted: #97A096;
+      --rule: #2F352F;
+      --rule-strong: #454D45;
+      --s1: #D97440;
+      --s2: #2FA79A;
+      --s1-soft: #3A2A21;
+      --good: #6FAE80;
+      --good-bg: #1E2A21;
+      --caution: #C9A23C;
+      --caution-bg: #2C2717;
+      --neutral-chip: #A3AFBE;
+      --neutral-chip-bg: #242A31;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #121512;
+    --surface: #1C201C;
+    --surface-2: #252A25;
+    --ink: #E7EAE5;
+    --ink-2: #C3C9C1;
+    --muted: #97A096;
+    --rule: #2F352F;
+    --rule-strong: #454D45;
+    --s1: #D97440;
+    --s2: #2FA79A;
+    --s1-soft: #3A2A21;
+    --good: #6FAE80;
+    --good-bg: #1E2A21;
+    --caution: #C9A23C;
+    --caution-bg: #2C2717;
+    --neutral-chip: #A3AFBE;
+    --neutral-chip-bg: #242A31;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding-inline: 20px;
+    padding-block: 0 72px;
+  }
+
+  .measure { max-width: 64ch; }
+
+  /* ---- masthead ---- */
+
+  .masthead {
+    padding-block: 56px 36px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 20px;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 112;
+    font-weight: 800;
+    font-size: clamp(2.3rem, 7.4vw, 4.05rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0 0 22px;
+  }
+
+  .standfirst {
+    font-size: 1.16rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 56ch;
+    margin: 0;
+  }
+
+  /* ---- stat strip ---- */
+
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-block: 0 56px;
+  }
+
+  .strip div {
+    background: var(--ground);
+    padding: 18px 4px 20px;
+  }
+
+  .strip b {
+    display: block;
+    font-family: var(--display);
+    font-variation-settings: "wdth" 100;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .strip span {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 9px;
+  }
+
+  /* ---- sections ---- */
+
+  section { margin-block: 0 60px; }
+
+  .q-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 14px;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 105;
+    font-weight: 700;
+    font-size: clamp(1.4rem, 3.6vw, 1.85rem);
+    line-height: 1.12;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    margin: 0;
+    flex: 1 1 340px;
+  }
+
+  h3 {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 100;
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: 0.01em;
+    margin: 0 0 10px;
+  }
+
+  .verdict {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 5px 10px 4px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .v-good { color: var(--good); background: var(--good-bg); }
+  .v-caution { color: var(--caution); background: var(--caution-bg); }
+  .v-neutral { color: var(--neutral-chip); background: var(--neutral-chip-bg); }
+
+  p { margin: 0 0 17px; }
+  section > p, section > .measure > p { max-width: 64ch; }
+
+  a { color: var(--s1); }
+
+  .lede {
+    font-size: 1.06rem;
+    color: var(--ink-2);
+  }
+
+  strong { font-weight: 600; }
+
+  .num {
+    font-family: var(--mono);
+    font-size: 0.93em;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* ---- checklist ---- */
+
+  .checks {
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .checks li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 6px 20px;
+    padding: 15px 0 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .checks .what { font-size: 1rem; }
+  .checks .what em {
+    display: block;
+    font-style: normal;
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  .checks .res {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--good);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .checks .res.warn { color: var(--caution); }
+
+  /* ---- figures ---- */
+
+  figure {
+    margin: 30px 0 34px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 22px 20px 18px;
+  }
+
+  figcaption {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid var(--rule);
+    max-width: 68ch;
+  }
+
+  .fig-title {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 100;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.005em;
+    margin: 0 0 2px;
+  }
+
+  .fig-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0 0 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i {
+    width: 13px; height: 13px; border-radius: 2px;
+    display: inline-block; flex: none;
+  }
+
+  .chart { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart text { font-family: var(--mono); fill: var(--muted); }
+  .chart .axis-line { stroke: var(--rule-strong); }
+  .chart .grid { stroke: var(--rule); }
+  .chart .val { fill: var(--ink); font-weight: 600; }
+
+  /* ---- pull quote / key number ---- */
+
+  .keynum {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 28px;
+    margin: 30px 0;
+    padding: 22px 24px;
+    background: var(--s1-soft);
+    border-left: 4px solid var(--s1);
+  }
+
+  .keynum b {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 100;
+    font-weight: 800;
+    font-size: clamp(2.1rem, 6.6vw, 2.9rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--s1);
+    font-variant-numeric: tabular-nums;
+    flex: none;
+  }
+
+  .keynum p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  /* ---- tables ---- */
+
+  .scroller { overflow-x: auto; margin: 26px 0 8px; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  thead th {
+    text-align: right;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 10px 9px;
+    border-bottom: 1.5px solid var(--rule-strong);
+  }
+
+  thead th:first-child, thead th.l { text-align: left; }
+
+  tbody td {
+    text-align: right;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-2);
+  }
+
+  tbody td.l { text-align: left; }
+  tbody td.name { color: var(--ink); font-weight: 500; font-size: 13px; }
+  tbody tr.top4 td { background: var(--s1-soft); }
+  tbody tr.top4 td.name { color: var(--ink); font-weight: 600; }
+
+  .rk { color: var(--muted); }
+  .pos { color: var(--good); }
+  .neg { color: var(--s1); }
+
+  .seed-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--s1);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* ---- highlight cards ---- */
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: 26px;
+  }
+
+  .card {
+    background: var(--surface);
+    padding: 20px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .card h4 {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--s1);
+    margin: 0;
+  }
+
+  .card .line {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card .why {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .card .score { color: var(--s1); font-weight: 600; }
+
+  /* ---- notes ---- */
+
+  .notes {
+    margin-top: 56px;
+    padding-top: 26px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .notes h2 { font-size: 1.15rem; margin-bottom: 14px; }
+
+  .notes ul { margin: 0; padding-left: 20px; max-width: 64ch; }
+  .notes li { margin-bottom: 10px; font-size: 0.95rem; color: var(--ink-2); }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .checks li { grid-template-columns: 1fr; }
+    .checks .res { text-align: left; }
+  }
+</style>
+<style>
+  /* Standalone copy: the hosted artifact gets these from its page skeleton. */
+  html { color-scheme: light dark; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Tournament post-mortem &middot; 2v2 random partners</p>
+    <h1>Nine Rounds,<br>Sixty-Nine Games</h1>
+    <p class="standfirst">The matcher balanced every team to within a third of a point. The games
+      still finished, on average, seven points apart. Here is what the day's data says about the
+      format, the ratings, and the four names it picked for the final.</p>
+  </header>
+
+  <div class="strip">
+    <div><b>33</b><span>Players</span></div>
+    <div><b>9</b><span>Rounds</span></div>
+    <div><b>69</b><span>Games</span></div>
+    <div><b>0</b><span>Repeat partners</span></div>
+    <div><b>6.7</b><span>Avg margin</span></div>
+  </div>
+
+  <section>
+    <div class="q-head">
+      <h2>Did the format do what it was built to do?</h2>
+      <span class="verdict v-good">Yes, cleanly</span>
+    </div>
+    <p class="lede">Every structural guarantee the matcher was supposed to deliver held for all
+      nine rounds — several of them perfectly, which at 33 players was not a foregone conclusion.</p>
+
+    <ul class="checks">
+      <li>
+        <span class="what">Partner variety
+          <em>138 distinct partnerships drawn from 528 possible pairs. Nobody partnered anybody twice.</em></span>
+        <span class="res">0 repeats / 138</span>
+      </li>
+      <li>
+        <span class="what">Opponent variety
+          <em>276 distinct opponent pairings. The spec expected late-round rematches to become
+            forced by pigeonhole; with 33 players the pool was deep enough that they never were.</em></span>
+        <span class="res">0 repeats / 276</span>
+      </li>
+      <li>
+        <span class="what">Sit-out fairness
+          <em>15 players never sat, 16 sat exactly once. hazel sat twice. Petr sat three times —
+            rounds 7, 8 and 9 consecutively, which the fairness rule would never produce, so those
+            were organizer-forced absences.</em></span>
+        <span class="res">Spread 0&ndash;1, bar two</span>
+      </li>
+      <li>
+        <span class="what">Seeded separation
+          <em>Configured for the first 6 rounds. No two seeded players shared a team in any of the
+            9 — past round 6 the balance term kept them apart on its own, since two strong players
+            make a lopsided team. They met as opponents 13 times, which is the intent.</em></span>
+        <span class="res">0 seeded pairs / 9 rds</span>
+      </li>
+      <li>
+        <span class="what">Rating identifiability
+          <em>The co-appearance graph is fully connected — one component, all 33 players, each
+            having shared a court with 20.4 others on average. Every rating is anchored to every
+            other through a chain of real games.</em></span>
+        <span class="res">1 component / 33</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="q-head">
+      <h2>So why weren't the games close?</h2>
+      <span class="verdict v-caution">Balance can't buy it</span>
+    </div>
+    <p class="lede">This is the day's most interesting result. The matcher did its job almost too
+      well: by round 2 it was assembling foursomes whose two sides differed by <span class="num">0.02</span>
+      points of expected margin. The games that followed were not remotely close.</p>
+
+    <figure>
+      <p class="fig-title">What the matcher aimed for vs. what actually happened</p>
+      <p class="fig-sub">Mean absolute margin, points &middot; per round</p>
+      <div class="legend">
+        <span><i style="background: var(--s1)"></i>Actual margin played</span>
+        <span><i style="background: var(--s2)"></i>Matcher's predicted gap</span>
+      </div>
+      <svg class="chart" viewBox="0 0 700 300" role="img"
+           aria-label="Actual mean margin stays between 4 and 8 points every round, while the matcher's predicted team gap stays near zero, rising only to 1.2 by round 9.">
+        <g stroke-width="1">
+          <line class="grid" x1="52" y1="34" x2="672" y2="34"></line>
+          <line class="grid" x1="52" y1="86" x2="672" y2="86"></line>
+          <line class="grid" x1="52" y1="138" x2="672" y2="138"></line>
+          <line class="grid" x1="52" y1="190" x2="672" y2="190"></line>
+          <line class="axis-line" x1="52" y1="242" x2="672" y2="242"></line>
+        </g>
+        <g font-size="11" text-anchor="end">
+          <text x="44" y="38">8</text>
+          <text x="44" y="90">6</text>
+          <text x="44" y="142">4</text>
+          <text x="44" y="194">2</text>
+          <text x="44" y="246">0</text>
+        </g>
+
+        <!-- actual: clay -->
+        <polyline fill="none" stroke="#BF4A22" style="stroke: var(--s1)" stroke-width="2"
+          stroke-linejoin="round" stroke-linecap="round"
+          points="86,38 159,70 232,44 305,138 378,44 451,76 524,109 597,34 670,38"></polyline>
+        <!-- predicted: teal -->
+        <polyline fill="none" stroke="#00897B" style="stroke: var(--s2)" stroke-width="2"
+          stroke-linejoin="round" stroke-linecap="round"
+          points="86,242 159,241 232,241 305,240 378,239 451,236 524,234 597,224 670,210"></polyline>
+
+        <g>
+          <circle cx="86" cy="38" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="159" cy="70" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="232" cy="44" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="305" cy="138" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="378" cy="44" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="451" cy="76" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="524" cy="109" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="597" cy="34" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="670" cy="38" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
+        </g>
+        <g>
+          <circle cx="86" cy="242" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="159" cy="241" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="232" cy="241" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="305" cy="240" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="378" cy="239" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="451" cy="236" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="524" cy="234" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="597" cy="224" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"></circle>
+          <circle cx="670" cy="210" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"></circle>
+        </g>
+
+        <text class="val" x="86" y="24" font-size="11.5" text-anchor="middle">7.9</text>
+        <text class="val" x="305" y="158" font-size="11.5" text-anchor="middle">4.0</text>
+        <text class="val" x="670" y="24" font-size="11.5" text-anchor="middle">7.9</text>
+        <text x="670" y="204" font-size="11.5" text-anchor="middle" fill="var(--s2)">1.2</text>
+        <text x="86" y="262" font-size="11.5" text-anchor="middle" fill="var(--s2)">0.0</text>
+
+        <g font-size="11" text-anchor="middle">
+          <text x="86" y="280">R1</text>
+          <text x="159" y="280">R2</text>
+          <text x="232" y="280">R3</text>
+          <text x="305" y="280">R4</text>
+          <text x="378" y="280">R5</text>
+          <text x="451" y="280">R6</text>
+          <text x="524" y="280">R7</text>
+          <text x="597" y="280">R8</text>
+          <text x="670" y="280">R9</text>
+        </g>
+      </svg>
+      <figcaption>The teal line is the gap the matcher expected between the two sides, using the
+        ratings it had at the time. It creeps up late — by round 9 the partner-repeat constraint
+        has eaten enough of the search space that perfect balance is no longer reachable — but it
+        never exceeds 1.2 points. The clay line never drops below 4.</figcaption>
+    </figure>
+
+    <div class="keynum">
+      <b>21&times;</b>
+      <p>Games finished, on average, twenty-one times further apart than the gap the matcher had
+        engineered into them. The imbalance it deliberately left in was <span class="num">0.32</span>
+        points; the margin that actually got played was <span class="num">6.74</span>.</p>
+    </div>
+
+    <p>Every one of the 69 games was played to a full 15 — none were called short — so the margin
+      is a clean measure. Only 8 games finished within 2 points. Fifteen were decided by 10 or more.
+      The distribution is not the tight bell you would hope for from a balanced draw; it is close
+      to flat across the whole range.</p>
+
+    <figure>
+      <p class="fig-title">How far apart the games finished</p>
+      <p class="fig-sub">Number of games by final margin &middot; 69 games, all played to 15</p>
+      <svg class="chart" viewBox="0 0 700 270" role="img"
+           aria-label="Margin distribution is near flat from 1 to 12 points, peaking at 4, 7 and 8 points with 8, 8 and 7 games; only 8 of 69 games finished within 2 points.">
+        <g stroke-width="1">
+          <line class="grid" x1="44" y1="50" x2="676" y2="50"></line>
+          <line class="grid" x1="44" y1="86" x2="676" y2="86"></line>
+          <line class="grid" x1="44" y1="122" x2="676" y2="122"></line>
+          <line class="grid" x1="44" y1="158" x2="676" y2="158"></line>
+          <line class="axis-line" x1="44" y1="194" x2="676" y2="194"></line>
+        </g>
+        <g font-size="11" text-anchor="end">
+          <text x="36" y="54">8</text>
+          <text x="36" y="90">6</text>
+          <text x="36" y="126">4</text>
+          <text x="36" y="162">2</text>
+          <text x="36" y="198">0</text>
+        </g>
+
+        <!-- close-game band -->
+        <rect x="52" y="36" width="88" height="158" fill="var(--s1)" opacity="0.07"></rect>
+        <text x="96" y="28" font-size="10.5" text-anchor="middle" fill="var(--s1)"
+              letter-spacing="0.08em">CLOSE &middot; 8 GAMES</text>
+
+        <g fill="var(--s2)">
+          <rect x="56" y="122" width="36" height="72" rx="4"></rect>
+          <rect x="100" y="122" width="36" height="72" rx="4"></rect>
+          <rect x="144" y="86" width="36" height="108" rx="4"></rect>
+          <rect x="188" y="50" width="36" height="144" rx="4"></rect>
+          <rect x="232" y="122" width="36" height="72" rx="4"></rect>
+          <rect x="276" y="86" width="36" height="108" rx="4"></rect>
+          <rect x="320" y="50" width="36" height="144" rx="4"></rect>
+          <rect x="364" y="68" width="36" height="126" rx="4"></rect>
+          <rect x="408" y="68" width="36" height="126" rx="4"></rect>
+          <rect x="452" y="158" width="36" height="36" rx="4"></rect>
+          <rect x="496" y="86" width="36" height="108" rx="4"></rect>
+          <rect x="540" y="86" width="36" height="108" rx="4"></rect>
+          <rect x="628" y="176" width="36" height="18" rx="4"></rect>
+        </g>
+
+        <g font-size="11" text-anchor="middle" class="val">
+          <text x="74" y="114">4</text>
+          <text x="118" y="114">4</text>
+          <text x="162" y="78">6</text>
+          <text x="206" y="42">8</text>
+          <text x="250" y="114">4</text>
+          <text x="294" y="78">6</text>
+          <text x="338" y="42">8</text>
+          <text x="382" y="60">7</text>
+          <text x="426" y="60">7</text>
+          <text x="470" y="150">2</text>
+          <text x="514" y="78">6</text>
+          <text x="558" y="78">6</text>
+          <text x="602" y="186">0</text>
+          <text x="646" y="168">1</text>
+        </g>
+
+        <g font-size="11" text-anchor="middle">
+          <text x="74" y="214">1</text>
+          <text x="118" y="214">2</text>
+          <text x="162" y="214">3</text>
+          <text x="206" y="214">4</text>
+          <text x="250" y="214">5</text>
+          <text x="294" y="214">6</text>
+          <text x="338" y="214">7</text>
+          <text x="382" y="214">8</text>
+          <text x="426" y="214">9</text>
+          <text x="470" y="214">10</text>
+          <text x="514" y="214">11</text>
+          <text x="558" y="214">12</text>
+          <text x="602" y="214">13</text>
+          <text x="646" y="214">14</text>
+        </g>
+        <text x="360" y="244" font-size="11" text-anchor="middle"
+              letter-spacing="0.07em">FINAL MARGIN (POINTS)</text>
+      </svg>
+      <figcaption>Median margin 7, standard deviation 7.5 on the signed margin. A 15&ndash;8 was the
+        single most ordinary outcome of the day.</figcaption>
+    </figure>
+
+    <h3>The honest reading</h3>
+    <p>The matcher balanced the <em>estimate</em> of team strength, and that estimate was noisy.
+      Two separate things were going on. First, real strength differences did survive the balancing:
+      fitting ratings with each game left out in turn, team strength still explains about a quarter
+      of the variance in margin. Second, and much larger, a single game of spikeball to 15 is simply
+      a high-variance event. No amount of matchmaking arithmetic reaches that part.</p>
+    <p>Which means the near-perfect balance was not wasted — it kept the <em>systematic</em> gap out
+      of the draw, which is what protects the ratings. It just was never going to make individual
+      games feel close, and it is worth not expecting it to next time.</p>
+  </section>
+
+  <section>
+    <div class="q-head">
+      <h2>Are the ratings measuring anything real?</h2>
+      <span class="verdict v-caution">Real, but noisy</span>
+    </div>
+    <p class="lede">Partly. There is a genuine signal in there, and one very strong external check
+      confirms it — but eight games per player is thin, and the numbers say so.</p>
+
+    <ul class="checks">
+      <li>
+        <span class="what">Out-of-sample prediction
+          <em>Refit the model 69 times, each time holding one game out, then predict that game.
+            Correlation 0.51 with the actual margin; mean error 5.66 points against 6.74 for
+            guessing a dead heat. The stronger side won 45 of 69.</em></span>
+        <span class="res">r = 0.51 &middot; 65% right</span>
+      </li>
+      <li>
+        <span class="what">Split-half reliability
+          <em>Fit ratings on the odd rounds and on the even rounds separately and compare them:
+            r = 0.29, which corrects to about 0.46 for the full nine rounds. The odd-round top eight
+            and the even-round top eight share exactly one name.</em></span>
+        <span class="res warn">0.46 &mdash; modest</span>
+      </li>
+      <li>
+        <span class="what">The seeding check
+          <em>Eight players were marked seeded before a ball was hit. They finished 1st, 2nd, 3rd,
+            4th, 5th, 6th, 9th and 11th of 33. The organizer's prior and nine rounds of ridge
+            regression agree on the entire top six.</em></span>
+        <span class="res">Top 6 = 6 seeds</span>
+      </li>
+    </ul>
+
+    <p style="margin-top: 26px;">The in-sample fit looks far better than any of this — it explains
+      77% of margin variance and gets 63 of 69 winners right — but with 33 free parameters and 69
+      games that number is mostly the model memorising the day. The leave-one-out and split-half
+      figures are the ones to trust.</p>
+
+    <h3>The format handicapped its own leaders</h3>
+    <p>One clean side-effect shows up in the partner assignments. Because every foursome had to
+      balance, the matcher paid for strong players by giving them weak partners. A player's own
+      rating and their average partner's rating correlate at <span class="num">&minus;0.83</span>.
+      Opposition, by contrast, was near-identical for everyone — the spread in average opponent
+      strength is a third of the spread in average partner strength. <strong>Partners, not
+      opponents, were the entire balancing lever.</strong></p>
+    <p>Which makes Ralph's day the standout: <span class="num">7&ndash;1</span> while carrying the
+      second-weakest set of partners in the field. And Devin's the cruellest: <span class="num">1&ndash;7</span>
+      while drawing the strongest partners of anyone.</p>
+  </section>
+
+  <section>
+    <div class="q-head">
+      <h2>Was the top four the right four?</h2>
+      <span class="verdict v-caution">Three of them</span>
+    </div>
+    <p class="lede">Resampling the 69 games with replacement 4,000 times and refitting each time
+      shows how much of the final cut was skill and how much was the particular games that happened
+      to be played.</p>
+
+    <figure>
+      <p class="fig-title">How often each player lands in the top four</p>
+      <p class="fig-sub">4,000 bootstrap resamples of the tournament</p>
+      <svg class="chart" viewBox="0 0 700 336" role="img"
+           aria-label="Bootstrap top-four probability: Zach 75 percent, David 70, Ralph 69, then a clear drop to Alan 44, Jamie 40, Ferdinand 34, Jordan 20, Panos 16, Hamish 7.">
+        <g stroke-width="1">
+          <line class="grid" x1="122" y1="8" x2="122" y2="306"></line>
+          <line class="grid" x1="260" y1="8" x2="260" y2="306"></line>
+          <line class="grid" x1="398" y1="8" x2="398" y2="306"></line>
+          <line class="grid" x1="536" y1="8" x2="536" y2="306"></line>
+          <line class="axis-line" x1="122" y1="306" x2="674" y2="306"></line>
+        </g>
+
+        <g fill="var(--s2)">
+          <rect x="122" y="10" width="414" height="20" rx="4"></rect>
+          <rect x="122" y="42" width="386" height="20" rx="4"></rect>
+          <rect x="122" y="74" width="381" height="20" rx="4"></rect>
+        </g>
+        <g fill="var(--s1)">
+          <rect x="122" y="106" width="243" height="20" rx="4"></rect>
+          <rect x="122" y="138" width="221" height="20" rx="4"></rect>
+          <rect x="122" y="170" width="188" height="20" rx="4"></rect>
+        </g>
+        <g fill="var(--rule-strong)">
+          <rect x="122" y="202" width="110" height="20" rx="4"></rect>
+          <rect x="122" y="234" width="88" height="20" rx="4"></rect>
+          <rect x="122" y="266" width="39" height="20" rx="4"></rect>
+        </g>
+
+        <g font-size="12.5" text-anchor="end" class="val">
+          <text x="112" y="25">Zach</text>
+          <text x="112" y="57">David</text>
+          <text x="112" y="89">Ralph</text>
+          <text x="112" y="121">Alan</text>
+          <text x="112" y="153">Jamie</text>
+          <text x="112" y="185">Ferdinand</text>
+          <text x="112" y="217">Jordan</text>
+          <text x="112" y="249">Panos</text>
+          <text x="112" y="281">Hamish</text>
+        </g>
+
+        <g font-size="11.5" font-weight="600">
+          <text x="546" y="25" fill="var(--s2)">75%</text>
+          <text x="518" y="57" fill="var(--s2)">70%</text>
+          <text x="513" y="89" fill="var(--s2)">69%</text>
+          <text x="375" y="121" fill="var(--s1)">44%</text>
+          <text x="353" y="153" fill="var(--s1)">40%</text>
+          <text x="320" y="185" fill="var(--s1)">34%</text>
+          <text x="242" y="217">20%</text>
+          <text x="220" y="249">16%</text>
+          <text x="171" y="281">7%</text>
+        </g>
+
+        <g font-size="11" text-anchor="middle">
+          <text x="122" y="326">0%</text>
+          <text x="260" y="326">25%</text>
+          <text x="398" y="326">50%</text>
+          <text x="536" y="326">75%</text>
+        </g>
+      </svg>
+      <figcaption>Teal: locks. Clay: the contested fourth slot. Grey: outside looking in. Note that
+        Alan is <em>more</em> likely than Jamie to belong in the top four (44% against 40%) despite
+        finishing behind him — the point estimate put Jamie 4th, but the data barely distinguishes
+        three players for that seat.</figcaption>
+    </figure>
+
+    <p><strong>Zach, David and Ralph are solid.</strong> They hold the top three positions under
+      every setting of the model's two knobs — ridge penalty from 0.5 to 5, margin clip from 5 to
+      15, twenty combinations in all. The fourth name is not solid: it comes back as Jamie in nine
+      of those twenty, Alan in nine, and Jordan in one. Three players have a real claim and the
+      tournament did not produce enough games to separate them.</p>
+    <p>If it matters next time, the cheap fix is more rounds; the cheaper one is to treat the fourth
+      seed as a genuine toss-up and say so out loud.</p>
+  </section>
+
+  <section>
+    <div class="q-head">
+      <h2>The day's oddities</h2>
+      <span class="verdict v-neutral">For the group chat</span>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h4>Most surprising result</h4>
+        <p class="line">R8 &middot; Hamish + Devin<br><span class="score">1&ndash;15</span> Tristan + Mark</p>
+        <p class="why">In hindsight the ratings make this a 3.6-point game. It finished 14 apart —
+          the largest gap between expectation and reality all day, and the only game anyone lost
+          to a single point.</p>
+      </div>
+      <div class="card">
+        <h4>Most lopsided on paper</h4>
+        <p class="line">R6 &middot; Deejah + Grapes<br><span class="score">4&ndash;15</span> Laura + Alan</p>
+        <p class="why">A 7.5-point expected gap, the widest the matcher ever allowed. It played out
+          almost exactly as forecast, at 11.</p>
+      </div>
+      <div class="card">
+        <h4>Closest games</h4>
+        <p class="line">Tristan+Ralph 15&ndash;14 Panos+hazel<br>Keir+Alex 14&ndash;15 Mark+Ben<br>Cole+hazel
+          15&ndash;14 Ferdinand+Grapes<br>Panos+Grace 14&ndash;15 Alex+Jamie</p>
+        <p class="why">Four one-pointers in 69 games. hazel, Panos and Alex each appear in two of
+          them.</p>
+      </div>
+      <div class="card">
+        <h4>Rating and record disagree most</h4>
+        <p class="line">Panos &middot; rating <span class="score">#8</span> &middot; record #20</p>
+        <p class="why">Went 4&ndash;5 but with a +13 points difference — losing narrowly, winning
+          heavily. The exact case the standings show both columns for.</p>
+      </div>
+      <div class="card">
+        <h4>Longest win streak</h4>
+        <p class="line">Alan &middot; <span class="score">6 straight</span></p>
+        <p class="why">Cole, Zach and David all ran five. Alan also finished with the best points
+          difference in the field at +44.</p>
+      </div>
+      <div class="card">
+        <h4>Hardest-earned record</h4>
+        <p class="line">Ralph &middot; <span class="score">7&ndash;1</span></p>
+        <p class="why">2.3 wins above what his own rating expected, playing alongside the field's
+          second-weakest average partner. Nobody beat their draw by more.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="q-head">
+      <h2>Final standings</h2>
+      <span class="verdict v-neutral">All 69 games confirmed</span>
+    </div>
+    <p class="lede">Ridge fit over every confirmed game, &lambda;&nbsp;=&nbsp;2, margin clipped at
+      &plusmn;7. A dot marks a pre-tournament seed. "Partners" is the average rating of the people
+      a player was dealt, in points of margin — negative means the matcher kept handing them the
+      weaker half of the court.</p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th class="l">#</th><th class="l">Player</th><th>Rating</th><th>W&ndash;L</th>
+            <th>Diff</th><th>Partners</th><th>By record</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="top4"><td class="l rk">1</td><td class="l name">Zach<i class="seed-dot"></i></td><td>1950</td><td>7&ndash;2</td><td class="pos">+43</td><td>&minus;1.82</td><td class="rk">3</td></tr>
+          <tr class="top4"><td class="l rk">2</td><td class="l name">David<i class="seed-dot"></i></td><td>1893</td><td>6&ndash;2</td><td class="pos">+30</td><td>&minus;1.27</td><td class="rk">4</td></tr>
+          <tr class="top4"><td class="l rk">3</td><td class="l name">Ralph<i class="seed-dot"></i></td><td>1888</td><td>7&ndash;1</td><td class="pos">+28</td><td>&minus;2.11</td><td class="rk">1</td></tr>
+          <tr class="top4"><td class="l rk">4</td><td class="l name">Jamie<i class="seed-dot"></i></td><td>1820</td><td>5&ndash;3</td><td class="pos">+5</td><td>&minus;1.26</td><td class="rk">8</td></tr>
+          <tr><td class="l rk">5</td><td class="l name">Alan<i class="seed-dot"></i></td><td>1797</td><td>7&ndash;2</td><td class="pos">+44</td><td>&minus;0.62</td><td class="rk">2</td></tr>
+          <tr><td class="l rk">6</td><td class="l name">Ferdinand<i class="seed-dot"></i></td><td>1781</td><td>5&ndash;4</td><td class="pos">+10</td><td>&minus;1.86</td><td class="rk">11</td></tr>
+          <tr><td class="l rk">7</td><td class="l name">Jordan</td><td>1717</td><td>5&ndash;4</td><td class="pos">+34</td><td>&minus;0.15</td><td class="rk">10</td></tr>
+          <tr><td class="l rk">8</td><td class="l name">Panos</td><td>1691</td><td>4&ndash;5</td><td class="pos">+13</td><td>&minus;0.94</td><td class="rk">20</td></tr>
+          <tr><td class="l rk">9</td><td class="l name">Hamish<i class="seed-dot"></i></td><td>1646</td><td>5&ndash;3</td><td class="pos">+10</td><td>&minus;0.54</td><td class="rk">6</td></tr>
+          <tr><td class="l rk">10</td><td class="l name">Mark</td><td>1638</td><td>6&ndash;3</td><td class="pos">+21</td><td>&minus;0.49</td><td class="rk">5</td></tr>
+          <tr><td class="l rk">11</td><td class="l name">Petr<i class="seed-dot"></i></td><td>1614</td><td>3&ndash;3</td><td class="neg">&minus;4</td><td>&minus;2.40</td><td class="rk">18</td></tr>
+          <tr><td class="l rk">12</td><td class="l name">Christoph</td><td>1607</td><td>4&ndash;5</td><td class="pos">+3</td><td>+0.33</td><td class="rk">21</td></tr>
+          <tr><td class="l rk">13</td><td class="l name">Sean</td><td>1578</td><td>5&ndash;3</td><td class="pos">+7</td><td>+0.46</td><td class="rk">7</td></tr>
+          <tr><td class="l rk">14</td><td class="l name">Cole</td><td>1569</td><td>5&ndash;3</td><td class="pos">+1</td><td>&minus;0.56</td><td class="rk">9</td></tr>
+          <tr><td class="l rk">15</td><td class="l name">Sam</td><td>1562</td><td>4&ndash;4</td><td class="pos">+7</td><td>+0.35</td><td class="rk">15</td></tr>
+          <tr><td class="l rk">16</td><td class="l name">Ruaraidh</td><td>1548</td><td>5&ndash;4</td><td class="neg">&minus;9</td><td>+0.28</td><td class="rk">14</td></tr>
+          <tr><td class="l rk">17</td><td class="l name">Keir</td><td>1506</td><td>3&ndash;6</td><td class="pos">+3</td><td>+0.42</td><td class="rk">27</td></tr>
+          <tr><td class="l rk">18</td><td class="l name">hazel</td><td>1488</td><td>4&ndash;3</td><td class="pos">+5</td><td>+1.19</td><td class="rk">13</td></tr>
+          <tr><td class="l rk">19</td><td class="l name">Katie</td><td>1471</td><td>5&ndash;4</td><td class="pos">+6</td><td>&minus;0.52</td><td class="rk">12</td></tr>
+          <tr><td class="l rk">20</td><td class="l name">Grace</td><td>1456</td><td>4&ndash;4</td><td class="neg">&minus;1</td><td>+0.75</td><td class="rk">17</td></tr>
+          <tr><td class="l rk">21</td><td class="l name">Michael</td><td>1426</td><td>3&ndash;6</td><td class="neg">&minus;5</td><td>&minus;0.31</td><td class="rk">28</td></tr>
+          <tr><td class="l rk">22</td><td class="l name">Alex</td><td>1423</td><td>4&ndash;4</td><td class="neg">&minus;16</td><td>+0.15</td><td class="rk">19</td></tr>
+          <tr><td class="l rk">23</td><td class="l name">Laura</td><td>1358</td><td>4&ndash;4</td><td class="pos">+2</td><td>+0.14</td><td class="rk">16</td></tr>
+          <tr><td class="l rk">24</td><td class="l name">Deejah</td><td>1303</td><td>3&ndash;5</td><td class="neg">&minus;10</td><td>+1.40</td><td class="rk">23</td></tr>
+          <tr><td class="l rk">25</td><td class="l name">Tristan</td><td>1290</td><td>3&ndash;6</td><td class="neg">&minus;20</td><td>+0.98</td><td class="rk">29</td></tr>
+          <tr><td class="l rk">26</td><td class="l name">Euan</td><td>1284</td><td>3&ndash;5</td><td class="neg">&minus;20</td><td>&minus;0.05</td><td class="rk">26</td></tr>
+          <tr><td class="l rk">27</td><td class="l name">Nathan</td><td>1273</td><td>3&ndash;5</td><td class="neg">&minus;17</td><td>+1.41</td><td class="rk">25</td></tr>
+          <tr><td class="l rk">28</td><td class="l name">Ben</td><td>1258</td><td>3&ndash;5</td><td class="neg">&minus;15</td><td>+0.77</td><td class="rk">24</td></tr>
+          <tr><td class="l rk">29</td><td class="l name">Stevo</td><td>1245</td><td>3&ndash;5</td><td class="neg">&minus;8</td><td>+1.38</td><td class="rk">22</td></tr>
+          <tr><td class="l rk">30</td><td class="l name">Gregory</td><td>1232</td><td>3&ndash;6</td><td class="neg">&minus;30</td><td>+0.71</td><td class="rk">31</td></tr>
+          <tr><td class="l rk">31</td><td class="l name">Ezra</td><td>1163</td><td>3&ndash;6</td><td class="neg">&minus;39</td><td>+0.83</td><td class="rk">32</td></tr>
+          <tr><td class="l rk">32</td><td class="l name">Grapes</td><td>1106</td><td>3&ndash;6</td><td class="neg">&minus;29</td><td>+1.58</td><td class="rk">30</td></tr>
+          <tr><td class="l rk">33</td><td class="l name">Devin</td><td>920</td><td>1&ndash;7</td><td class="neg">&minus;49</td><td>+1.78</td><td class="rk">33</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="notes">
+    <h2>Notes on the data</h2>
+    <ul>
+      <li>Three names on the roster — Daniel, Matthew and Arthur — never played a game and sat out
+        all nine rounds. They have been removed, leaving 33 players. No game rows referenced them.</li>
+      <li>The tournament is still recorded as in progress: phase <span class="num">rounds</span>,
+        no final four stored. The final was played but never entered, so the top four above is the
+        cut the app would have made, not a recorded result.</li>
+      <li>Every game is <span class="num">confirmed</span> — all nine rounds were locked, so the
+        board and the final-four cut read identical data.</li>
+      <li>No sign of reporting bias in the score entry: the team listed first won 32 of 69, which is
+        indistinguishable from a coin flip, and the split is even across all eight nets.</li>
+      <li>"Points of margin" is the model's native unit, the same scale as the displayed rating
+        divided by 100. A partner rated +1.0 is worth one extra point of expected margin.</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>

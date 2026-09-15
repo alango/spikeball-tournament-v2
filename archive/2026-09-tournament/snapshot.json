@@ -1,0 +1,1360 @@
+{
+  "archivedAt": "2026-09-15T12:39:13.888Z",
+  "schema": "players, rounds, games, meta — see schema.sql",
+  "meta": {
+    "current_round": 9,
+    "phase": "rounds",
+    "final_four": [],
+    "seed_separation_rounds": 6
+  },
+  "players": [
+    {
+      "id": 1,
+      "name": "Laura",
+      "seeded": false
+    },
+    {
+      "id": 2,
+      "name": "Sam",
+      "seeded": false
+    },
+    {
+      "id": 4,
+      "name": "Ben",
+      "seeded": false
+    },
+    {
+      "id": 5,
+      "name": "Mark",
+      "seeded": false
+    },
+    {
+      "id": 7,
+      "name": "Jamie",
+      "seeded": true
+    },
+    {
+      "id": 8,
+      "name": "Gregory",
+      "seeded": false
+    },
+    {
+      "id": 9,
+      "name": "Michael",
+      "seeded": false
+    },
+    {
+      "id": 10,
+      "name": "Jordan",
+      "seeded": false
+    },
+    {
+      "id": 11,
+      "name": "Cole",
+      "seeded": false
+    },
+    {
+      "id": 12,
+      "name": "Deejah",
+      "seeded": false
+    },
+    {
+      "id": 13,
+      "name": "Ezra",
+      "seeded": false
+    },
+    {
+      "id": 14,
+      "name": "Katie",
+      "seeded": false
+    },
+    {
+      "id": 15,
+      "name": "Keir",
+      "seeded": false
+    },
+    {
+      "id": 16,
+      "name": "Alex",
+      "seeded": false
+    },
+    {
+      "id": 17,
+      "name": "Tristan",
+      "seeded": false
+    },
+    {
+      "id": 18,
+      "name": "hazel",
+      "seeded": false
+    },
+    {
+      "id": 19,
+      "name": "Stevo",
+      "seeded": false
+    },
+    {
+      "id": 21,
+      "name": "Panos",
+      "seeded": false
+    },
+    {
+      "id": 22,
+      "name": "Grace",
+      "seeded": false
+    },
+    {
+      "id": 23,
+      "name": "Nathan",
+      "seeded": false
+    },
+    {
+      "id": 24,
+      "name": "Christoph",
+      "seeded": false
+    },
+    {
+      "id": 25,
+      "name": "Alan",
+      "seeded": true
+    },
+    {
+      "id": 26,
+      "name": "Zach",
+      "seeded": true
+    },
+    {
+      "id": 27,
+      "name": "Ralph",
+      "seeded": true
+    },
+    {
+      "id": 28,
+      "name": "Petr",
+      "seeded": true
+    },
+    {
+      "id": 29,
+      "name": "Hamish",
+      "seeded": true
+    },
+    {
+      "id": 30,
+      "name": "David",
+      "seeded": true
+    },
+    {
+      "id": 31,
+      "name": "Ferdinand",
+      "seeded": true
+    },
+    {
+      "id": 32,
+      "name": "Sean",
+      "seeded": false
+    },
+    {
+      "id": 33,
+      "name": "Ruaraidh",
+      "seeded": false
+    },
+    {
+      "id": 34,
+      "name": "Devin",
+      "seeded": false
+    },
+    {
+      "id": 35,
+      "name": "Grapes",
+      "seeded": false
+    },
+    {
+      "id": 36,
+      "name": "Euan",
+      "seeded": false
+    }
+  ],
+  "rounds": [
+    {
+      "round_no": 1,
+      "status": "locked",
+      "sit_out": [
+        11,
+        12,
+        19,
+        23,
+        4
+      ]
+    },
+    {
+      "round_no": 2,
+      "status": "locked",
+      "sit_out": [
+        22
+      ]
+    },
+    {
+      "round_no": 3,
+      "status": "locked",
+      "sit_out": [
+        34
+      ]
+    },
+    {
+      "round_no": 4,
+      "status": "locked",
+      "sit_out": [
+        29
+      ]
+    },
+    {
+      "round_no": 5,
+      "status": "locked",
+      "sit_out": [
+        27
+      ]
+    },
+    {
+      "round_no": 6,
+      "status": "locked",
+      "sit_out": [
+        30
+      ]
+    },
+    {
+      "round_no": 7,
+      "status": "locked",
+      "sit_out": [
+        28
+      ]
+    },
+    {
+      "round_no": 8,
+      "status": "locked",
+      "sit_out": [
+        18,
+        28,
+        7,
+        16,
+        1
+      ]
+    },
+    {
+      "round_no": 9,
+      "status": "locked",
+      "sit_out": [
+        18,
+        28,
+        36,
+        32,
+        2
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": 1,
+      "round_no": 1,
+      "team_a": [
+        17,
+        32
+      ],
+      "team_b": [
+        2,
+        25
+      ],
+      "net": 0,
+      "score_a": 6,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 2,
+      "round_no": 1,
+      "team_a": [
+        26,
+        34
+      ],
+      "team_b": [
+        36,
+        28
+      ],
+      "net": 1,
+      "score_a": 11,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 3,
+      "round_no": 1,
+      "team_a": [
+        35,
+        10
+      ],
+      "team_b": [
+        5,
+        31
+      ],
+      "net": 2,
+      "score_a": 8,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 4,
+      "round_no": 1,
+      "team_a": [
+        13,
+        22
+      ],
+      "team_b": [
+        14,
+        27
+      ],
+      "net": 3,
+      "score_a": 4,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 5,
+      "round_no": 1,
+      "team_a": [
+        1,
+        18
+      ],
+      "team_b": [
+        21,
+        9
+      ],
+      "net": 4,
+      "score_a": 6,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 6,
+      "round_no": 1,
+      "team_a": [
+        16,
+        8
+      ],
+      "team_b": [
+        15,
+        29
+      ],
+      "net": 5,
+      "score_a": 3,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 7,
+      "round_no": 1,
+      "team_a": [
+        33,
+        7
+      ],
+      "team_b": [
+        30,
+        24
+      ],
+      "net": 6,
+      "score_a": 15,
+      "score_b": 12,
+      "status": "confirmed"
+    },
+    {
+      "id": 17,
+      "round_no": 2,
+      "team_a": [
+        17,
+        27
+      ],
+      "team_b": [
+        21,
+        18
+      ],
+      "net": 0,
+      "score_a": 15,
+      "score_b": 14,
+      "status": "confirmed"
+    },
+    {
+      "id": 18,
+      "round_no": 2,
+      "team_a": [
+        35,
+        5
+      ],
+      "team_b": [
+        4,
+        19
+      ],
+      "net": 1,
+      "score_a": 15,
+      "score_b": 13,
+      "status": "confirmed"
+    },
+    {
+      "id": 19,
+      "round_no": 2,
+      "team_a": [
+        34,
+        28
+      ],
+      "team_b": [
+        32,
+        2
+      ],
+      "net": 2,
+      "score_a": 7,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 20,
+      "round_no": 2,
+      "team_a": [
+        11,
+        26
+      ],
+      "team_b": [
+        13,
+        7
+      ],
+      "net": 3,
+      "score_a": 15,
+      "score_b": 4,
+      "status": "confirmed"
+    },
+    {
+      "id": 21,
+      "round_no": 2,
+      "team_a": [
+        36,
+        25
+      ],
+      "team_b": [
+        29,
+        33
+      ],
+      "net": 4,
+      "score_a": 10,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 22,
+      "round_no": 2,
+      "team_a": [
+        1,
+        31
+      ],
+      "team_b": [
+        14,
+        8
+      ],
+      "net": 5,
+      "score_a": 15,
+      "score_b": 10,
+      "status": "confirmed"
+    },
+    {
+      "id": 23,
+      "round_no": 2,
+      "team_a": [
+        30,
+        10
+      ],
+      "team_b": [
+        16,
+        24
+      ],
+      "net": 6,
+      "score_a": 15,
+      "score_b": 3,
+      "status": "confirmed"
+    },
+    {
+      "id": 24,
+      "round_no": 2,
+      "team_a": [
+        23,
+        15
+      ],
+      "team_b": [
+        9,
+        12
+      ],
+      "net": 7,
+      "score_a": 15,
+      "score_b": 6,
+      "status": "confirmed"
+    },
+    {
+      "id": 25,
+      "round_no": 3,
+      "team_a": [
+        21,
+        26
+      ],
+      "team_b": [
+        32,
+        15
+      ],
+      "net": 0,
+      "score_a": 15,
+      "score_b": 6,
+      "status": "confirmed"
+    },
+    {
+      "id": 26,
+      "round_no": 3,
+      "team_a": [
+        14,
+        19
+      ],
+      "team_b": [
+        29,
+        18
+      ],
+      "net": 1,
+      "score_a": 7,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 27,
+      "round_no": 3,
+      "team_a": [
+        22,
+        24
+      ],
+      "team_b": [
+        13,
+        1
+      ],
+      "net": 2,
+      "score_a": 15,
+      "score_b": 5,
+      "status": "confirmed"
+    },
+    {
+      "id": 28,
+      "round_no": 3,
+      "team_a": [
+        12,
+        31
+      ],
+      "team_b": [
+        16,
+        2
+      ],
+      "net": 3,
+      "score_a": 15,
+      "score_b": 7,
+      "status": "confirmed"
+    },
+    {
+      "id": 29,
+      "round_no": 3,
+      "team_a": [
+        36,
+        10
+      ],
+      "team_b": [
+        11,
+        17
+      ],
+      "net": 4,
+      "score_a": 12,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 30,
+      "round_no": 3,
+      "team_a": [
+        9,
+        7
+      ],
+      "team_b": [
+        4,
+        28
+      ],
+      "net": 5,
+      "score_a": 15,
+      "score_b": 8,
+      "status": "confirmed"
+    },
+    {
+      "id": 31,
+      "round_no": 3,
+      "team_a": [
+        35,
+        25
+      ],
+      "team_b": [
+        30,
+        8
+      ],
+      "net": 6,
+      "score_a": 8,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 32,
+      "round_no": 3,
+      "team_a": [
+        5,
+        23
+      ],
+      "team_b": [
+        33,
+        27
+      ],
+      "net": 7,
+      "score_a": 6,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 33,
+      "round_no": 4,
+      "team_a": [
+        24,
+        1
+      ],
+      "team_b": [
+        32,
+        25
+      ],
+      "net": 0,
+      "score_a": 11,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 34,
+      "round_no": 4,
+      "team_a": [
+        15,
+        16
+      ],
+      "team_b": [
+        5,
+        4
+      ],
+      "net": 1,
+      "score_a": 14,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 35,
+      "round_no": 4,
+      "team_a": [
+        30,
+        22
+      ],
+      "team_b": [
+        2,
+        9
+      ],
+      "net": 2,
+      "score_a": 15,
+      "score_b": 13,
+      "status": "confirmed"
+    },
+    {
+      "id": 36,
+      "round_no": 4,
+      "team_a": [
+        23,
+        26
+      ],
+      "team_b": [
+        17,
+        21
+      ],
+      "net": 3,
+      "score_a": 15,
+      "score_b": 13,
+      "status": "confirmed"
+    },
+    {
+      "id": 37,
+      "round_no": 4,
+      "team_a": [
+        14,
+        7
+      ],
+      "team_b": [
+        34,
+        27
+      ],
+      "net": 4,
+      "score_a": 15,
+      "score_b": 7,
+      "status": "confirmed"
+    },
+    {
+      "id": 38,
+      "round_no": 4,
+      "team_a": [
+        11,
+        18
+      ],
+      "team_b": [
+        31,
+        35
+      ],
+      "net": 5,
+      "score_a": 15,
+      "score_b": 14,
+      "status": "confirmed"
+    },
+    {
+      "id": 39,
+      "round_no": 4,
+      "team_a": [
+        10,
+        12
+      ],
+      "team_b": [
+        36,
+        19
+      ],
+      "net": 6,
+      "score_a": 15,
+      "score_b": 6,
+      "status": "confirmed"
+    },
+    {
+      "id": 40,
+      "round_no": 4,
+      "team_a": [
+        13,
+        33
+      ],
+      "team_b": [
+        28,
+        8
+      ],
+      "net": 7,
+      "score_a": 10,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 41,
+      "round_no": 5,
+      "team_a": [
+        2,
+        15
+      ],
+      "team_b": [
+        25,
+        11
+      ],
+      "net": 0,
+      "score_a": 8,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 42,
+      "round_no": 5,
+      "team_a": [
+        5,
+        29
+      ],
+      "team_b": [
+        18,
+        7
+      ],
+      "net": 1,
+      "score_a": 9,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 43,
+      "round_no": 5,
+      "team_a": [
+        22,
+        10
+      ],
+      "team_b": [
+        4,
+        30
+      ],
+      "net": 2,
+      "score_a": 11,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 44,
+      "round_no": 5,
+      "team_a": [
+        31,
+        13
+      ],
+      "team_b": [
+        1,
+        23
+      ],
+      "net": 3,
+      "score_a": 15,
+      "score_b": 9,
+      "status": "confirmed"
+    },
+    {
+      "id": 45,
+      "round_no": 5,
+      "team_a": [
+        32,
+        28
+      ],
+      "team_b": [
+        17,
+        14
+      ],
+      "net": 4,
+      "score_a": 15,
+      "score_b": 5,
+      "status": "confirmed"
+    },
+    {
+      "id": 46,
+      "round_no": 5,
+      "team_a": [
+        36,
+        34
+      ],
+      "team_b": [
+        16,
+        35
+      ],
+      "net": 5,
+      "score_a": 9,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 47,
+      "round_no": 5,
+      "team_a": [
+        26,
+        12
+      ],
+      "team_b": [
+        8,
+        33
+      ],
+      "net": 6,
+      "score_a": 15,
+      "score_b": 4,
+      "status": "confirmed"
+    },
+    {
+      "id": 48,
+      "round_no": 5,
+      "team_a": [
+        21,
+        19
+      ],
+      "team_b": [
+        24,
+        9
+      ],
+      "net": 7,
+      "score_a": 4,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 49,
+      "round_no": 6,
+      "team_a": [
+        14,
+        4
+      ],
+      "team_b": [
+        2,
+        36
+      ],
+      "net": 0,
+      "score_a": 8,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 50,
+      "round_no": 6,
+      "team_a": [
+        27,
+        22
+      ],
+      "team_b": [
+        10,
+        29
+      ],
+      "net": 1,
+      "score_a": 15,
+      "score_b": 12,
+      "status": "confirmed"
+    },
+    {
+      "id": 51,
+      "round_no": 6,
+      "team_a": [
+        34,
+        21
+      ],
+      "team_b": [
+        8,
+        13
+      ],
+      "net": 2,
+      "score_a": 15,
+      "score_b": 8,
+      "status": "confirmed"
+    },
+    {
+      "id": 52,
+      "round_no": 6,
+      "team_a": [
+        7,
+        19
+      ],
+      "team_b": [
+        32,
+        33
+      ],
+      "net": 3,
+      "score_a": 12,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 53,
+      "round_no": 6,
+      "team_a": [
+        12,
+        35
+      ],
+      "team_b": [
+        1,
+        25
+      ],
+      "net": 4,
+      "score_a": 4,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 54,
+      "round_no": 6,
+      "team_a": [
+        9,
+        23
+      ],
+      "team_b": [
+        16,
+        11
+      ],
+      "net": 5,
+      "score_a": 11,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 55,
+      "round_no": 6,
+      "team_a": [
+        18,
+        31
+      ],
+      "team_b": [
+        15,
+        26
+      ],
+      "net": 6,
+      "score_a": 7,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 56,
+      "round_no": 6,
+      "team_a": [
+        17,
+        28
+      ],
+      "team_b": [
+        24,
+        5
+      ],
+      "net": 7,
+      "score_a": 7,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 65,
+      "round_no": 7,
+      "team_a": [
+        34,
+        31
+      ],
+      "team_b": [
+        27,
+        19
+      ],
+      "net": 0,
+      "score_a": 11,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 66,
+      "round_no": 7,
+      "team_a": [
+        1,
+        33
+      ],
+      "team_b": [
+        17,
+        15
+      ],
+      "net": 1,
+      "score_a": 15,
+      "score_b": 12,
+      "status": "confirmed"
+    },
+    {
+      "id": 67,
+      "round_no": 7,
+      "team_a": [
+        9,
+        11
+      ],
+      "team_b": [
+        25,
+        24
+      ],
+      "net": 2,
+      "score_a": 9,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 68,
+      "round_no": 7,
+      "team_a": [
+        36,
+        29
+      ],
+      "team_b": [
+        23,
+        32
+      ],
+      "net": 3,
+      "score_a": 15,
+      "score_b": 11,
+      "status": "confirmed"
+    },
+    {
+      "id": 69,
+      "round_no": 7,
+      "team_a": [
+        12,
+        5
+      ],
+      "team_b": [
+        30,
+        13
+      ],
+      "net": 4,
+      "score_a": 12,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 70,
+      "round_no": 7,
+      "team_a": [
+        8,
+        4
+      ],
+      "team_b": [
+        18,
+        14
+      ],
+      "net": 5,
+      "score_a": 7,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 71,
+      "round_no": 7,
+      "team_a": [
+        21,
+        22
+      ],
+      "team_b": [
+        16,
+        7
+      ],
+      "net": 6,
+      "score_a": 14,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 72,
+      "round_no": 7,
+      "team_a": [
+        10,
+        2
+      ],
+      "team_b": [
+        35,
+        26
+      ],
+      "net": 7,
+      "score_a": 15,
+      "score_b": 3,
+      "status": "confirmed"
+    },
+    {
+      "id": 73,
+      "round_no": 8,
+      "team_a": [
+        29,
+        34
+      ],
+      "team_b": [
+        17,
+        5
+      ],
+      "net": 0,
+      "score_a": 1,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 74,
+      "round_no": 8,
+      "team_a": [
+        23,
+        27
+      ],
+      "team_b": [
+        15,
+        24
+      ],
+      "net": 1,
+      "score_a": 15,
+      "score_b": 13,
+      "status": "confirmed"
+    },
+    {
+      "id": 75,
+      "round_no": 8,
+      "team_a": [
+        21,
+        10
+      ],
+      "team_b": [
+        2,
+        33
+      ],
+      "net": 2,
+      "score_a": 15,
+      "score_b": 3,
+      "status": "confirmed"
+    },
+    {
+      "id": 76,
+      "round_no": 8,
+      "team_a": [
+        32,
+        31
+      ],
+      "team_b": [
+        12,
+        30
+      ],
+      "net": 3,
+      "score_a": 15,
+      "score_b": 11,
+      "status": "confirmed"
+    },
+    {
+      "id": 77,
+      "round_no": 8,
+      "team_a": [
+        13,
+        14
+      ],
+      "team_b": [
+        35,
+        9
+      ],
+      "net": 4,
+      "score_a": 15,
+      "score_b": 10,
+      "status": "confirmed"
+    },
+    {
+      "id": 78,
+      "round_no": 8,
+      "team_a": [
+        8,
+        26
+      ],
+      "team_b": [
+        11,
+        4
+      ],
+      "net": 5,
+      "score_a": 15,
+      "score_b": 8,
+      "status": "confirmed"
+    },
+    {
+      "id": 79,
+      "round_no": 8,
+      "team_a": [
+        22,
+        36
+      ],
+      "team_b": [
+        25,
+        19
+      ],
+      "net": 6,
+      "score_a": 3,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 80,
+      "round_no": 9,
+      "team_a": [
+        5,
+        25
+      ],
+      "team_b": [
+        31,
+        23
+      ],
+      "net": 0,
+      "score_a": 15,
+      "score_b": 8,
+      "status": "confirmed"
+    },
+    {
+      "id": 81,
+      "round_no": 9,
+      "team_a": [
+        7,
+        8
+      ],
+      "team_b": [
+        16,
+        10
+      ],
+      "net": 1,
+      "score_a": 9,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 82,
+      "round_no": 9,
+      "team_a": [
+        14,
+        29
+      ],
+      "team_b": [
+        33,
+        15
+      ],
+      "net": 2,
+      "score_a": 15,
+      "score_b": 11,
+      "status": "confirmed"
+    },
+    {
+      "id": 83,
+      "round_no": 9,
+      "team_a": [
+        24,
+        12
+      ],
+      "team_b": [
+        26,
+        4
+      ],
+      "net": 3,
+      "score_a": 4,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 84,
+      "round_no": 9,
+      "team_a": [
+        35,
+        27
+      ],
+      "team_b": [
+        17,
+        9
+      ],
+      "net": 4,
+      "score_a": 15,
+      "score_b": 9,
+      "status": "confirmed"
+    },
+    {
+      "id": 85,
+      "round_no": 9,
+      "team_a": [
+        34,
+        11
+      ],
+      "team_b": [
+        22,
+        1
+      ],
+      "net": 5,
+      "score_a": 3,
+      "score_b": 15,
+      "status": "confirmed"
+    },
+    {
+      "id": 86,
+      "round_no": 9,
+      "team_a": [
+        21,
+        13
+      ],
+      "team_b": [
+        30,
+        19
+      ],
+      "net": 6,
+      "score_a": 6,
+      "score_b": 15,
+      "status": "confirmed"
+    }
+  ]
+}
