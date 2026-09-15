@@ -52,8 +52,13 @@ where:
   running off to infinity on thin data. Usable range ~0.5–5. If in doubt, go
   higher, not lower (too-low is the only real failure mode; too-high just
   compresses the board harmlessly).
-- **margin clip C: default ±7.** Caps a single blowout's influence. A 15–2 isn't
+- **margin clip C: default ±10.** Caps a single blowout's influence. A 15–2 isn't
   proportionally more informative than 15–6. Loose: ±5 to ±10 all fine.
+  *(Was ±7 through the first tournament. Its results showed margins are spread
+  near-uniformly out to 12 rather than clustered with a blowout tail, so ±7 was
+  truncating 54% of games — trimming signal, not outliers. ±10 measurably improved
+  both split-half reliability and out-of-sample prediction; both plateau at 10–11
+  and turn over by 15, so the clip still earns its keep. See `archive/`.)*
 
 ### Things that are handled for free — do NOT add code for these
 - **Identifiability / anchoring:** ridge pins the mean rating at ~0 automatically.

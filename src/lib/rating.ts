@@ -26,7 +26,18 @@ export interface RatingOptions {
   clipC: number;
 }
 
-export const DEFAULT_RATING_OPTIONS: RatingOptions = { lambda: 2, clipC: 7 };
+// clipC was ±7 for the first tournament. Its data showed the margin distribution is
+// near-flat out to 12, not a tight bell with a blowout tail: 54% of games (37/69)
+// were being truncated, so the clip was discarding information rather than trimming
+// outliers. Raising it to 10 improved split-half reliability (0.46 → 0.49) and
+// leave-one-out predictive correlation (0.51 → 0.54) on that data, and the same
+// direction held in ground-truth simulation. Both measures plateau around 10–11 and
+// turn over by 15 — some clipping still earns its keep, just less than ±7.
+//
+// lambda stays at 2: the real-data metrics appear to favour lowering it, but they
+// are scale-invariant and so don't penalise the overconfident spread that comes
+// with it. Against known true skills, λ=1 is worse than λ=2 (0.612 vs 0.646).
+export const DEFAULT_RATING_OPTIONS: RatingOptions = { lambda: 2, clipC: 10 };
 
 export interface PlayerRecord {
   wins: number;
